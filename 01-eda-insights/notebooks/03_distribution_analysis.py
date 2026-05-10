@@ -141,4 +141,45 @@ print(f"Unique customers: {unique_customers}")
 - Customer value distribution appears highly uneven, indicating strong concentration effects.
 - Entity-level aggregation reveals strategic patterns that are difficult to observe directly from transaction-level analysis.
 - A relatively small group of customers may materially influence overall business performance.
+
+## Country-Level Segmentation
+"""
+
+print("Analyzing revenue contribution by country\n")
+
+country_revenue = (
+    customer_df
+    .groupby("Country")["TotalPrice"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print("Top country revenue values:\n")
+print(country_revenue.head(10))
+
+"""- Revenue distribution is highly concentrated geographically.
+- The United Kingdom contributes overwhelmingly more revenue than all other countries.
+- International participation exists but appears comparatively fragmented and small in scale.
+- Country-level segmentation reveals operational dependence on a dominant market.
+- Concentration behavior persists across multiple analytical dimensions:
+  - transaction value
+  - customer contribution
+  - geographic revenue
+"""
+
+print("Calculating United Kingdom revenue contribution\n")
+
+uk_revenue = country_revenue.loc["United Kingdom"]
+uk_percentage = (
+    uk_revenue / total_revenue
+) * 100
+
+print(f"United Kingdom revenue: {uk_revenue:.2f}")
+print(f"Revenue contribution percentage: {uk_percentage:.2f}%")
+
+"""- The United Kingdom contributes approximately 82% of total revenue.
+- Although the dataset includes multiple countries, revenue generation is heavily concentrated in a single market.
+- Geographic participation is broad, but economic contribution is highly uneven.
+- Country-level segmentation materially changes interpretation of the dataset from “global commerce” to “UK-dominant commerce.”
+- Structural concentration patterns continue to appear across multiple analytical dimensions.
 """
