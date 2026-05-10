@@ -77,3 +77,68 @@ The investigation reinforced the importance of:
 - inspecting distributions beyond averages
 - analyzing operational context before cleaning or aggregation
 """
+
+print("Creating customer transaction analysis subset\n")
+
+customer_df = df[
+    (~df["InvoiceNo"].astype(str).str.startswith("C")) &
+    (df["CustomerID"].notna())
+].copy()
+
+print("Filtered dataset shape:\n")
+print(customer_df.shape)
+
+"""- Customer concentration analysis requires a narrower analytical scope than raw transactional inspection.
+- Cancellation records and rows without CustomerID were excluded to focus specifically on attributable customer purchase behavior.
+- A substantial portion of rows were removed, reinforcing that the dataset contains multiple operational process types beyond customer purchases.
+- The remaining dataset still contains a large volume of customer-linked transactions suitable for behavioral analysis.
+"""
+
+print("Aggregating revenue by customer\n")
+
+customer_revenue = (
+    customer_df
+    .groupby("CustomerID")["TotalPrice"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print("Top customer revenue values:\n")
+print(customer_revenue.head(10))
+
+"""- Customer revenue contribution appears highly concentrated.
+- A relatively small number of customers generate disproportionately large revenue totals.
+- Extreme transaction behavior remains visible even after removing cancellations and unattributed operational records.
+- Large customer-level aggregates suggest the presence of bulk purchasers or high-frequency commercial buyers.
+- Aggregation amplifies behavioral concentration patterns already visible at the transaction level.
+"""
+
+print("Calculating top customer revenue contribution\n")
+
+total_revenue = customer_revenue.sum()
+top_10_revenue = customer_revenue.head(10).sum()
+top_10_percentage = (
+    top_10_revenue / total_revenue
+) * 100
+
+print(f"Total revenue: {total_revenue:.2f}")
+print(f"Top 10 customer revenue: {top_10_revenue:.2f}")
+print(f"Top 10 contribution percentage: {top_10_percentage:.2f}%")
+
+"""- Revenue contribution is strongly concentrated among a small number of customers.
+- The top 10 customers contribute approximately 17% of total revenue.
+- Concentration behavior persists even after excluding cancellations and unattributed operational records.
+- Customer-level aggregation reveals strategic patterns that are less visible at the individual transaction level.
+- A small number of high-value customers may materially influence business performance and analytical interpretation.
+"""
+
+print("Calculating customer population size\n")
+unique_customers = customer_revenue.shape[0]
+print(f"Unique customers: {unique_customers}")
+
+"""- The dataset contains 4,339 unique purchasing customers.
+- Approximately 0.23% of customers contribute more than 17% of total revenue.
+- Customer value distribution appears highly uneven, indicating strong concentration effects.
+- Entity-level aggregation reveals strategic patterns that are difficult to observe directly from transaction-level analysis.
+- A relatively small group of customers may materially influence overall business performance.
+"""
