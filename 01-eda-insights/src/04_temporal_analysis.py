@@ -1,19 +1,23 @@
+"""
+uv run src/04_temporal_analysis.py
+"""
 import pandas as pd
 
 pd.set_option("display.float_format", "{:.2f}".format)
-df = pd.read_excel("online_retail.xlsx")
+df = pd.read_excel("data/online_retail.xlsx")
 
 print("Creating transaction-level monetary value feature\n")
 df["TotalPrice"] = df["Quantity"] * df["UnitPrice"]
 
-print("Checking InvoiceDate data type\n")
+print("Checking InvoiceDate data type:")
 print(df["InvoiceDate"].dtype)
 
-print("Inspecting dataset time range\n")
+print("\nInspecting dataset time range:")
 print(f"Earliest transaction : {df['InvoiceDate'].min()}")
 print(f"Latest transaction   : {df['InvoiceDate'].max()}")
 
-print("Creating monthly aggregation feature\n")
+print("\n" + "-" * 40)
+print("Creating monthly aggregation feature")
 df["YearMonth"] = df["InvoiceDate"].dt.to_period("M")
 
 print("Sample YearMonth values:\n")
@@ -26,7 +30,8 @@ print(
     ].head()
 )
 
-print("Calculating monthly revenue\n")
+print("\n" + "-" * 40)
+print("Calculating monthly revenue:")
 
 monthly_revenue = (
     df.groupby("YearMonth")["TotalPrice"]
@@ -43,7 +48,8 @@ print(monthly_revenue)
 - Temporal aggregation reveals business dynamics that are not visible from overall summary statistics.
 """
 
-print("Calculating monthly transaction volume\n")
+print("\n" + "-" * 40)
+print("Calculating monthly transaction volume:")
 
 monthly_transactions = (
     df.groupby("YearMonth")["InvoiceNo"]
@@ -59,7 +65,8 @@ print(monthly_transactions)
 - December 2011 represents a partial observation period and should not be compared directly with complete months.
 """
 
-print("Calculating average transaction value by month\n")
+print("\n" + "-" * 40)
+print("Calculating average transaction value by month:")
 
 average_transaction_value = (
     monthly_revenue / monthly_transactions
