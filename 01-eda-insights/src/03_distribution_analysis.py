@@ -82,6 +82,14 @@ def calculate_top_customer_contribution(customer_revenue):
     print(f"Top 10 contribution percentage: {top_10_percentage:.2f}%")
 
 
+def calculate_customer_population(customer_revenue):
+    print("Calculating customer population size\n")
+    unique_customers = customer_revenue.shape[0]
+    print(f"Unique customers: {unique_customers}")
+
+    return unique_customers
+
+
 def calculate_revenue_by_country(customer_df):
     print("Analyzing revenue contribution by country\n")
     country_revenue = (
@@ -133,9 +141,7 @@ def main():
     calculate_top_customer_contribution(customer_revenue)
 
     print("\n" + "-" * 40)
-    print("Calculating customer population size\n")
-    unique_customers = customer_revenue.shape[0]
-    print(f"Unique customers: {unique_customers}")
+    calculate_customer_population(customer_revenue)
 
     print("\n" + "-" * 40)
     country_revenue = calculate_revenue_by_country(customer_df)
