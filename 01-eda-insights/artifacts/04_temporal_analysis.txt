@@ -1,0 +1,81 @@
+> uv run src/04_temporal_analysis.py
+
+Creating transaction-level monetary value feature
+
+Checking InvoiceDate data type:
+datetime64[us]
+
+Inspecting dataset time range:
+Earliest transaction : 2010-12-01 08:26:00
+Latest transaction   : 2011-12-09 12:50:00
+
+----------------------------------------
+Creating monthly aggregation feature
+Sample YearMonth values:
+
+          InvoiceDate YearMonth
+0 2010-12-01 08:26:00   2010-12
+1 2010-12-01 08:26:00   2010-12
+2 2010-12-01 08:26:00   2010-12
+3 2010-12-01 08:26:00   2010-12
+4 2010-12-01 08:26:00   2010-12
+
+----------------------------------------
+Calculating monthly revenue:
+Monthly revenue:
+
+YearMonth
+2010-12    748957.02
+2011-01    560000.26
+2011-02    498062.65
+2011-03    683267.08
+2011-04    493207.12
+2011-05    723333.51
+2011-06    691123.12
+2011-07    681300.11
+2011-08    682680.51
+2011-09   1019687.62
+2011-10   1070704.67
+2011-11   1461756.25
+2011-12    433668.01
+Freq: M, Name: TotalPrice, dtype: float64
+
+----------------------------------------
+Calculating monthly transaction volume:
+Monthly transaction counts:
+
+YearMonth
+2010-12    42481
+2011-01    35147
+2011-02    27707
+2011-03    36748
+2011-04    29916
+2011-05    37030
+2011-06    36874
+2011-07    39518
+2011-08    35284
+2011-09    50226
+2011-10    60742
+2011-11    84711
+2011-12    25525
+Freq: M, Name: InvoiceNo, dtype: int64
+
+----------------------------------------
+Calculating average transaction value by month:
+Average transaction value:
+
+YearMonth
+2010-12   17.63
+2011-01   15.93
+2011-02   17.98
+2011-03   18.59
+2011-04   16.49
+2011-05   19.53
+2011-06   18.74
+2011-07   17.24
+2011-08   19.35
+2011-09   20.30
+2011-10   17.63
+2011-11   17.26
+2011-12   16.99
+Freq: M, dtype: float64
