@@ -97,6 +97,18 @@ def calculate_revenue_by_country(customer_df):
     return country_revenue
 
 
+def calculate_uk_revenue_contribution(country_revenue, total_revenue):
+    print("Calculating United Kingdom revenue contribution\n")
+
+    uk_revenue = country_revenue.loc["United Kingdom"]
+    uk_percentage = (
+        uk_revenue / total_revenue
+    ) * 100
+
+    print(f"United Kingdom revenue: {uk_revenue:.2f}")
+    print(f"Revenue contribution percentage: {uk_percentage:.2f}%")
+
+
 def main():
     pd.set_option("display.float_format", "{:.2f}".format)
     df = pd.read_excel("data/online_retail.xlsx")
@@ -129,15 +141,7 @@ def main():
     country_revenue = calculate_revenue_by_country(customer_df)
 
     print("\n" + "-" * 40)
-    print("Calculating United Kingdom revenue contribution\n")
-
-    uk_revenue = country_revenue.loc["United Kingdom"]
-    uk_percentage = (
-        uk_revenue / total_revenue
-    ) * 100
-
-    print(f"United Kingdom revenue: {uk_revenue:.2f}")
-    print(f"Revenue contribution percentage: {uk_percentage:.2f}%")
+    calculate_uk_revenue_contribution(country_revenue, total_revenue)
 
 
 if __name__ == "__main__":
