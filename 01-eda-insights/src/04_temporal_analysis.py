@@ -3,6 +3,7 @@ uv run src/04_temporal_analysis.py
 """
 
 import pandas as pd
+from pandas.api.types import is_datetime64_any_dtype
 
 
 def add_total_price(df):
@@ -65,7 +66,7 @@ def main():
 
     print("Checking InvoiceDate data type:")
     print(df["InvoiceDate"].dtype)
-    assert df["InvoiceDate"].dtype == "datetime64[us]", "InvoiceDate is not a datetime column"
+    assert is_datetime64_any_dtype(df["InvoiceDate"])
 
     inspect_dataset_time_range(df)
 
