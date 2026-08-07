@@ -1,0 +1,101 @@
+> uv run src/03_distribution_analysis.py
+
+Creating transaction-level monetary value feature
+
+Sample rows with TotalPrice:
+
+  InvoiceNo                          Description  Quantity  UnitPrice  TotalPrice
+0    536365   WHITE HANGING HEART T-LIGHT HOLDER         6       2.55       15.30
+1    536365                  WHITE METAL LANTERN         6       3.39       20.34
+2    536365       CREAM CUPID HEARTS COAT HANGER         8       2.75       22.00
+3    536365  KNITTED UNION FLAG HOT WATER BOTTLE         6       3.39       20.34
+4    536365       RED WOOLLY HOTTIE WHITE HEART.         6       3.39       20.34
+
+----------------------------------------
+Analyzing transaction value distribution
+
+count    541909.00
+mean         17.99
+std         378.81
+min     -168469.60
+25%           3.40
+50%           9.75
+75%          17.40
+max      168469.60
+Name: TotalPrice, dtype: float64
+
+----------------------------------------
+Inspecting largest transaction values
+
+       InvoiceNo                          Description  Quantity  UnitPrice  TotalPrice  CustomerID
+540421    581483          PAPER CRAFT , LITTLE BIRDIE     80995       2.08   168469.60    16446.00
+61619     541431       MEDIUM CERAMIC TOP STORAGE JAR     74215       1.04    77183.60    12346.00
+222680    556444       PICNIC BASKET WICKER 60 PIECES        60     649.50    38970.00    15098.00
+15017     537632                           AMAZON FEE         1   13541.33    13541.33         NaN
+299982   A563185                      Adjust bad debt         1   11062.06    11062.06         NaN
+173382    551697                              POSTAGE         1    8142.75     8142.75    16029.00
+348325    567423  SET OF TEA COFFEE SUGAR TINS PANTRY      1412       5.06     7144.72    17450.00
+52711     540815   FAIRY CAKE FLANNEL ASSORTED COLOUR      3114       2.10     6539.40    15749.00
+160546    550461   FAIRY CAKE FLANNEL ASSORTED COLOUR      3114       2.10     6539.40    15749.00
+421601    573003                   RABBIT NIGHT LIGHT      2400       2.08     4992.00    14646.00
+
+----------------------------------------
+Creating customer transaction analysis subset
+
+Filtered dataset shape:
+
+(397924, 9)
+
+----------------------------------------
+Aggregating revenue by customer
+
+Top customer revenue values:
+
+CustomerID
+14646.00   280206.02
+18102.00   259657.30
+17450.00   194550.79
+16446.00   168472.50
+14911.00   143825.06
+12415.00   124914.53
+14156.00   117379.63
+17511.00    91062.38
+16029.00    81024.84
+12346.00    77183.60
+Name: TotalPrice, dtype: float64
+
+----------------------------------------
+Calculating top customer revenue contribution
+
+Total revenue: 8911407.90
+Top 10 customer revenue: 1538276.65
+Top 10 contribution percentage: 17.26%
+
+----------------------------------------
+Calculating customer population size
+
+Unique customers: 4339
+
+----------------------------------------
+Analyzing revenue contribution by country
+
+Top country revenue values:
+
+Country
+United Kingdom   7308391.55
+Netherlands       285446.34
+EIRE              265545.90
+Germany           228867.14
+France            209024.05
+Australia         138521.31
+Spain              61577.11
+Switzerland        56443.95
+Belgium            41196.34
+Sweden             38378.33
+Name: TotalPrice, dtype: float64
+
+----------------------------------------
+Calculating United Kingdom revenue contribution
+
+United Kingdom revenue: 7308391.55
+Revenue contribution percentage: 82.01%
