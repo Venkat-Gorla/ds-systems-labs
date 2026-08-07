@@ -1,7 +1,10 @@
+"""
+uv run src/02_data_quality.py
+"""
 import pandas as pd
 
 
-df = pd.read_excel("online_retail.xlsx")
+df = pd.read_excel("data/online_retail.xlsx")
 
 print("Cancellation Analysis — Identifying invoices starting with 'C'")
 cancellations_df = df[
