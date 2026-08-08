@@ -6,6 +6,7 @@ import pandas as pd
 from retail_core.distribution_analysis import (
     add_total_price,
     get_customer_transactions,
+    calculate_revenue_by_customer,
 )
 from retail_core.data_quality import get_cancellation_mask
 
@@ -60,6 +61,29 @@ def validate_customer_transactions(df):
     print("✓ Rows with missing CustomerID are excluded")
     print("✓ Returned rows match the expected mask")
 
+    return customer_df
+
+
+def validate_customer_revenue(customer_df):
+    print("Validating customer revenue aggregation\n")
+    customer_revenue = calculate_revenue_by_customer(customer_df)
+
+    print("Top customer revenue:\n")
+    print(customer_revenue.head(5))
+
+    expected_revenue = (
+        customer_df
+        .groupby("CustomerID")["TotalPrice"]
+        .sum()
+        .sort_values(ascending=False)
+    )
+
+    assert customer_revenue.equals(expected_revenue)
+    assert customer_revenue.index.is_unique
+
+    print("\n✓ Customer revenue aggregation is correct")
+    print("✓ Each customer appears only once")
+
 
 def main():
     df = pd.read_csv("data/online_retail_sample.csv")
@@ -69,7 +93,10 @@ def main():
     validate_total_price(df)
 
     print("\n" + "-" * 60)
-    validate_customer_transactions(df)
+    customer_df = validate_customer_transactions(df)
+
+    print("\n" + "-" * 60)
+    validate_customer_revenue(customer_df)
 
 
 if __name__ == "__main__":
