@@ -1,0 +1,15 @@
+[project]
+name = "retail-core"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Venkat Gorla", email = "test@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
