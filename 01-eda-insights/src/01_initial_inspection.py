@@ -1,24 +1,40 @@
+"""
+uv run src/01_initial_inspection.py
+"""
 import pandas as pd
 
-df = pd.read_excel("online_retail.xlsx")
 
-print("Printing df shape")
-print(df.shape)
+def main():
+    df = pd.read_excel("data/online_retail.xlsx")
 
-print("Column names:")
-print(df.columns.tolist())
+    print("\n" + "-" * 100)
+    print("Printing df shape")
+    print(df.shape)
 
-print("df info")
-print(df.info())
+    print("\n" + "-" * 100)
+    print("Column names:")
+    print(df.columns.tolist())
 
-print("Printing head rows")
-print(df.head())
+    print("\n" + "-" * 100)
+    print("df info")
+    print(df.info())
 
-print("\nPrinting sample rows using random_state = 42")
-print(df.sample(5, random_state=42))
+    print("\n" + "-" * 100)
+    print("Printing head rows")
+    print(df.head())
 
-print("Printing Missing Data")
-print(df.isnull().sum().sort_values(ascending=False))
+    print("\n" + "-" * 100)
+    print("Printing sample rows using random_state = 42")
+    print(df.sample(5, random_state=42))
 
-print("Duplicate Check")
-print(df.duplicated().sum())
+    print("\n" + "-" * 100)
+    print("Printing Missing Data")
+    print(df.isnull().sum().sort_values(ascending=False))
+
+    print("\n" + "-" * 100)
+    print("Duplicate Check")
+    print(df.duplicated().sum())
+
+
+if __name__ == "__main__":
+    main()

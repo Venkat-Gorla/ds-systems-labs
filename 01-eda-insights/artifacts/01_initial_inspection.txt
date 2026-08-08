@@ -1,0 +1,62 @@
+> uv run src/01_initial_inspection.py
+
+----------------------------------------------------------------------------------------------------
+Printing df shape
+(541909, 8)
+
+----------------------------------------------------------------------------------------------------
+Column names:
+['InvoiceNo', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'UnitPrice', 'CustomerID', 'Country']
+
+----------------------------------------------------------------------------------------------------
+df info
+<class 'pandas.DataFrame'>
+RangeIndex: 541909 entries, 0 to 541908
+Data columns (total 8 columns):
+ #   Column       Non-Null Count   Dtype
+---  ------       --------------   -----
+ 0   InvoiceNo    541909 non-null  object
+ 1   StockCode    541909 non-null  object
+ 2   Description  540455 non-null  object
+ 3   Quantity     541909 non-null  int64
+ 4   InvoiceDate  541909 non-null  datetime64[us]
+ 5   UnitPrice    541909 non-null  float64
+ 6   CustomerID   406829 non-null  float64
+ 7   Country      541909 non-null  str
+dtypes: datetime64[us](1), float64(2), int64(1), object(3), str(1)
+memory usage: 33.1+ MB
+None
+
+----------------------------------------------------------------------------------------------------
+Printing head rows
+  InvoiceNo StockCode                          Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+0    536365    85123A   WHITE HANGING HEART T-LIGHT HOLDER         6 2010-12-01 08:26:00       2.55     17850.0  United Kingdom
+1    536365     71053                  WHITE METAL LANTERN         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+2    536365    84406B       CREAM CUPID HEARTS COAT HANGER         8 2010-12-01 08:26:00       2.75     17850.0  United Kingdom
+3    536365    84029G  KNITTED UNION FLAG HOT WATER BOTTLE         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+4    536365    84029E       RED WOOLLY HOTTIE WHITE HEART.         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+
+----------------------------------------------------------------------------------------------------
+Printing sample rows using random_state = 42
+       InvoiceNo StockCode                       Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+209268    555200     71459    HANGING JAM JAR T-LIGHT HOLDER        24 2011-06-01 12:05:00       0.85     17315.0  United Kingdom
+207108    554974     21128                GOLD FISHING GNOME         4 2011-05-27 17:14:00       6.95     14031.0  United Kingdom
+167085    550972     21086       SET/6 RED SPOTTY PAPER CUPS         4 2011-04-21 17:05:00       0.65     14031.0  United Kingdom
+471836    576652     22812  PACK 3 BOXES CHRISTMAS PANETTONE         3 2011-11-16 10:39:00       1.95     17198.0  United Kingdom
+115865    546157     22180                    RETROSPOT LAMP         2 2011-03-10 08:40:00       9.95     13502.0  United Kingdom
+
+----------------------------------------------------------------------------------------------------
+Printing Missing Data
+CustomerID     135080
+Description      1454
+StockCode           0
+InvoiceNo           0
+Quantity            0
+InvoiceDate         0
+UnitPrice           0
+Country             0
+dtype: int64
+
+----------------------------------------------------------------------------------------------------
+Duplicate Check
+5268
