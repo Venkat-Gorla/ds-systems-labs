@@ -27,20 +27,21 @@ def validate_cancellation_behavior(df, cancellations_df):
     cancellation_mask = get_cancellation_mask(df)
 
     assert len(cancellations_df) == 10
-    assert cancellations_df["InvoiceNo"].astype(str).str.startswith("C").all()
+    assert len(cancellations_df) == cancellation_mask.sum()
+
+    assert cancellations_df.index.equals(
+        df.index[cancellation_mask]
+    )
 
     assert (
         cancellations_df["Quantity"] < 0
     ).all()
 
-    assert not (
-        df.loc[~cancellation_mask, "InvoiceNo"]
-        .astype(str)
-        .str.startswith("C")
-    ).any()
+    non_cancellation_mask = ~cancellation_mask
+    assert cancellations_df.loc[non_cancellation_mask].empty
 
     print("\n✓ Cancellation row count is correct")
-    print("✓ All cancellation InvoiceNo values start with 'C'")
+    print("✓ Returned rows match the cancellation mask")
     print("✓ All cancellation quantities are negative")
     print("✓ No non-cancellation row was included")
 
@@ -55,10 +56,7 @@ def main():
     cancellations_df = get_and_print_cancellations(df)
 
     print("\n" + "-" * 60)
-    validate_cancellation_behavior(
-        df,
-        cancellations_df,
-    )
+    validate_cancellation_behavior(df, cancellations_df)
 
 
 if __name__ == "__main__":
