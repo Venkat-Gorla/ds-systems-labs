@@ -54,6 +54,27 @@ def inspect_non_cancellation_negative_quantity_behavior(negative_non_cancel_df):
     )
 
 
+def inspect_zero_price_behavior(zero_price_df):
+    print("Checking whether zero-priced rows extend beyond the identified anomaly group\n")
+    print(zero_price_df.head())
+
+    print("\nCount:")
+    print(len(zero_price_df))
+
+    print("\nChecking whether zero-priced rows consistently have missing CustomerID\n")
+    print(
+        zero_price_df["CustomerID"].isnull().value_counts()
+    )
+
+
+def get_zero_price_valid_customer_id_rows(zero_price_df):
+    zero_price_valid_customer_id_df = zero_price_df[
+        zero_price_df["CustomerID"].notnull()
+    ]
+
+    return zero_price_valid_customer_id_df
+
+
 def main():
     df = pd.read_excel("data/online_retail.xlsx")
 
@@ -67,27 +88,16 @@ def main():
     print("\n" + "-" * 100)
     inspect_non_cancellation_negative_quantity_behavior(negative_non_cancel_df)
 
-    print("\n" + "-" * 100)
-    print("Checking whether zero-priced rows extend beyond the identified anomaly group\n")
     zero_price_df = df[df["UnitPrice"] == 0]
 
-    print(zero_price_df.head())
+    print("\n" + "-" * 100)
+    inspect_zero_price_behavior(zero_price_df)
 
-    print("\nCount:")
-    print(len(zero_price_df))
+    zero_price_valid_customer_id_df = get_zero_price_valid_customer_id_rows(
+        zero_price_df)
 
-    print("Checking CustomerID behavior for zero-priced rows\n")
-
-    print(
-        zero_price_df["CustomerID"].isnull().value_counts()
-    )
-
+    print("\n" + "-" * 100)
     print("Inspecting zero-priced rows with valid CustomerID\n")
-
-    zero_price_valid_customer_id_df = zero_price_df[
-        zero_price_df["CustomerID"].notnull()
-    ]
-
     print(zero_price_valid_customer_id_df.head(10))
 
 

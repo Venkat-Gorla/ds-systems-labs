@@ -1,0 +1,99 @@
+> uv run src/02_data_quality.py
+
+Cancellation Analysis — Identifying invoices starting with 'C'
+
+Sample cancellation rows:
+    InvoiceNo StockCode                       Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+141   C536379         D                          Discount        -1 2010-12-01 09:41:00      27.50     14527.0  United Kingdom
+154   C536383    35004C   SET OF 3 COLOURED  FLYING DUCKS        -1 2010-12-01 09:49:00       4.65     15311.0  United Kingdom
+235   C536391     22556    PLASTERS IN TIN CIRCUS PARADE        -12 2010-12-01 10:24:00       1.65     17548.0  United Kingdom
+236   C536391     21984  PACK OF 12 PINK PAISLEY TISSUES        -24 2010-12-01 10:24:00       0.29     17548.0  United Kingdom
+237   C536391     21983  PACK OF 12 BLUE PAISLEY TISSUES        -24 2010-12-01 10:24:00       0.29     17548.0  United Kingdom
+
+Cancellation transaction count:
+9288
+
+----------------------------------------------------------------------------------------------------
+Checking quantity behavior for cancellation transactions
+
+count     9288.000000
+mean       -29.885228
+std       1145.786965
+min     -80995.000000
+25%         -6.000000
+50%         -2.000000
+75%         -1.000000
+max         -1.000000
+Name: Quantity, dtype: float64
+
+Checking whether cancellation transactions contain positive quantities
+
+Empty DataFrame
+Columns: [InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country]
+Index: []
+
+----------------------------------------------------------------------------------------------------
+Checking for negative quantities outside cancellation transactions
+
+     InvoiceNo StockCode Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+2406    536589     21777         NaN       -10 2010-12-01 16:50:00        0.0         NaN  United Kingdom
+4347    536764    84952C         NaN       -38 2010-12-02 14:42:00        0.0         NaN  United Kingdom
+7188    536996     22712         NaN       -20 2010-12-03 15:30:00        0.0         NaN  United Kingdom
+7189    536997     22028         NaN       -20 2010-12-03 15:30:00        0.0         NaN  United Kingdom
+7190    536998     85067         NaN        -6 2010-12-03 15:30:00        0.0         NaN  United Kingdom
+
+Count:
+1336
+
+Checking whether non-cancellation negative rows consistently have missing CustomerID
+
+CustomerID
+True    1336
+Name: count, dtype: int64
+
+Checking UnitPrice distribution
+
+count    1336.0
+mean        0.0
+std         0.0
+min         0.0
+25%         0.0
+50%         0.0
+75%         0.0
+max         0.0
+Name: UnitPrice, dtype: float64
+
+----------------------------------------------------------------------------------------------------
+Checking whether zero-priced rows extend beyond the identified anomaly group
+
+     InvoiceNo StockCode Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+622     536414     22139         NaN        56 2010-12-01 11:52:00        0.0         NaN  United Kingdom
+1970    536545     21134         NaN         1 2010-12-01 14:32:00        0.0         NaN  United Kingdom
+1971    536546     22145         NaN         1 2010-12-01 14:33:00        0.0         NaN  United Kingdom
+1972    536547     37509         NaN         1 2010-12-01 14:33:00        0.0         NaN  United Kingdom
+1987    536549    85226A         NaN         1 2010-12-01 14:34:00        0.0         NaN  United Kingdom
+
+Count:
+2515
+
+Checking whether zero-priced rows consistently have missing CustomerID
+
+CustomerID
+True     2475
+False      40
+Name: count, dtype: int64
+
+----------------------------------------------------------------------------------------------------
+Inspecting zero-priced rows with valid CustomerID
+
+       InvoiceNo StockCode                          Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+9302      537197     22841         ROUND CAKE TIN VINTAGE GREEN         1 2010-12-05 14:02:00        0.0     12647.0         Germany
+33576     539263     22580         ADVENT CALENDAR GINGHAM SACK         4 2010-12-16 14:36:00        0.0     16560.0  United Kingdom
+40089     539722     22423             REGENCY CAKESTAND 3 TIER        10 2010-12-21 13:45:00        0.0     14911.0            EIRE
+47068     540372     22090              PAPER BUNTING RETROSPOT        24 2011-01-06 16:41:00        0.0     13081.0  United Kingdom
+47070     540372     22553               PLASTERS IN TIN SKULLS        24 2011-01-06 16:41:00        0.0     13081.0  United Kingdom
+56674     541109     22168        ORGANISER WOOD ANTIQUE WHITE          1 2011-01-13 15:10:00        0.0     15107.0  United Kingdom
+86789     543599    84535B         FAIRY CAKES NOTEBOOK A6 SIZE        16 2011-02-10 13:08:00        0.0     17560.0  United Kingdom
+130188    547417     22062  CERAMIC BOWL WITH LOVE HEART DESIGN        36 2011-03-23 10:25:00        0.0     13239.0  United Kingdom
+139453    548318     22055   MINI CAKE STAND  HANGING STRAWBERY         5 2011-03-30 12:45:00        0.0     13113.0  United Kingdom
+145208    548871     22162          HEART GARLAND RUSTIC PADDED         2 2011-04-04 14:42:00        0.0     14410.0  United Kingdom
