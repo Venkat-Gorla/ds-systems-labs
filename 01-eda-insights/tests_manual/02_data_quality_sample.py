@@ -3,7 +3,10 @@ uv run tests_manual/02_data_quality_sample.py
 """
 
 import pandas as pd
-from retail_core.data_quality import get_cancellations
+from retail_core.data_quality import (
+    get_cancellations,
+    get_cancellation_mask,
+)
 
 
 def get_and_print_cancellations(df):
@@ -18,13 +21,10 @@ def get_and_print_cancellations(df):
 
 def validate_cancellation_behavior(df, cancellations_df):
     print("\nValidating cancellation behavior\n")
-
-    cancellation_mask = (
-        df["InvoiceNo"].astype(str).str.startswith("C")
-    )
-
     print("Expected cancellation rows: 10")
     print(f"Actual cancellation rows:   {len(cancellations_df)}")
+
+    cancellation_mask = get_cancellation_mask(df)
 
     assert len(cancellations_df) == 10
     assert cancellations_df["InvoiceNo"].astype(str).str.startswith("C").all()
