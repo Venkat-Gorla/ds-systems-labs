@@ -6,6 +6,7 @@ import pandas as pd
 from retail_core.data_quality import (
     get_cancellations,
     get_cancellation_mask,
+    get_non_cancellation_negative_quantity,
 )
 
 
@@ -46,6 +47,34 @@ def validate_cancellation_behavior(df, cancellations_df):
     print("✓ No non-cancellation row was included")
 
 
+def validate_non_cancellation_negative_quantity(df):
+    print("\nValidating non-cancellation negative-quantity behavior\n")
+
+    negative_non_cancel_df = get_non_cancellation_negative_quantity(df)
+
+    cancellation_mask = get_cancellation_mask(df)
+    expected_mask = (
+        (df["Quantity"] < 0)
+        & ~cancellation_mask
+    )
+
+    assert len(negative_non_cancel_df) == expected_mask.sum()
+    assert negative_non_cancel_df.index.equals(
+        df.index[expected_mask]
+    )
+
+    assert (
+        negative_non_cancel_df["Quantity"] < 0
+    ).all()
+
+    assert negative_non_cancel_df.loc[cancellation_mask].empty
+
+    print("✓ Negative-quantity row count is correct")
+    print("✓ Returned rows match the expected mask")
+    print("✓ All returned quantities are negative")
+    print("✓ No cancellation row was included")
+
+
 def main():
     df = pd.read_csv("data/online_retail_sample.csv")
 
@@ -57,6 +86,9 @@ def main():
 
     print("\n" + "-" * 60)
     validate_cancellation_behavior(df, cancellations_df)
+
+    print("\n" + "-" * 60)
+    validate_non_cancellation_negative_quantity(df)
 
 
 if __name__ == "__main__":
