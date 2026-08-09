@@ -40,7 +40,7 @@ def validate_monthly_aggregation(df):
     assert "YearMonth" in result.columns
     assert len(result) == len(df)
     assert result["YearMonth"].equals(
-        result["InvoiceDate"].dt.to_period("M")
+        df["InvoiceDate"].dt.to_period("M")
     )
 
     print("\n✓ YearMonth feature was created")
