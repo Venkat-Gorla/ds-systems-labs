@@ -81,8 +81,13 @@ def validate_customer_revenue(customer_df):
     assert customer_revenue.equals(expected_revenue)
     assert customer_revenue.index.is_unique
 
+    unique_customers = customer_revenue.shape[0]
+    expected_unique_customers = customer_df["CustomerID"].nunique()
+    assert unique_customers == expected_unique_customers
+
     print("\n✓ Customer revenue aggregation is correct")
     print("✓ Each customer appears only once")
+    print("✓ Number of unique customers matches the expected count")
 
 
 def main():
