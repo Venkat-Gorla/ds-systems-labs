@@ -67,10 +67,12 @@ def validate_monthly_revenue(df):
 
     assert len(monthly_revenue) == expected_months
     assert monthly_revenue.index.is_unique
+    assert monthly_revenue.index.is_monotonic_increasing
 
     print("\n✓ Monthly revenue aggregation is correct")
     print("✓ All expected months are represented")
     print("✓ Each month appears only once")
+    print("✓ Months are sorted in ascending order")
 
 
 def main():
