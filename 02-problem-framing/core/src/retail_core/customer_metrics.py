@@ -26,3 +26,13 @@ def calculate_customer_transaction_frequency(customer_df):
         customer_df.groupby("CustomerID")["InvoiceNo"]
         .nunique()
     )
+
+
+def calculate_customer_average_transaction_value(customer_df):
+    invoice_revenue = (
+        customer_df
+        .groupby(["CustomerID", "InvoiceNo"])["TotalPrice"]
+        .sum()
+    )
+
+    return invoice_revenue.groupby("CustomerID").mean()
