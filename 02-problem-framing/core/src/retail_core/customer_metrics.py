@@ -1,3 +1,8 @@
+def add_total_price(df):
+    df["TotalPrice"] = df["Quantity"] * df["UnitPrice"]
+    return df
+
+
 def get_cancellation_mask(df):
     return (
         df["InvoiceNo"].astype(str).str.startswith("C")
