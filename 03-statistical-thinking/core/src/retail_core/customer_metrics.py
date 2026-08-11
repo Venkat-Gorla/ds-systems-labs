@@ -6,14 +6,8 @@ def add_total_price(df):
     return df
 
 
-def get_cancellation_mask(df):
-    return (
-        df["InvoiceNo"].astype(str).str.startswith("C")
-    )
-
-
 def get_customer_transactions(df):
-    cancellation_mask = get_cancellation_mask(df)
+    cancellation_mask = df["InvoiceNo"].astype(str).str.startswith("C")
 
     return df[
         (~cancellation_mask)

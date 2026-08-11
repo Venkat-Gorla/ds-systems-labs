@@ -1,0 +1,18 @@
+[project]
+name = "03-statistical-thinking"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.5",
+    "retail-core",
+]
+
+[tool.uv.workspace]
+members = [
+    "core",
+]
+
+[tool.uv.sources]
+retail-core = { workspace = true, editable = true }
