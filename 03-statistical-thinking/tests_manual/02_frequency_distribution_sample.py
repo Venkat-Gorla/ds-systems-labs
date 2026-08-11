@@ -3,10 +3,16 @@ uv run tests_manual/02_frequency_distribution_sample.py
 """
 
 import pandas as pd
+from retail_core.customer_metrics import (
+    get_customer_transactions,
+)
 
 
 def main():
     df = pd.read_csv("data/online_retail_sample.csv")
+    print("Loaded Lab 03 sample dataset")
+
+    df = get_customer_transactions(df)
 
     customer_transactions = (
         df[df["CustomerID"].notna()]
@@ -14,7 +20,6 @@ def main():
         .nunique()
     )
 
-    print("Loaded Lab 03 sample dataset")
     print("\nCustomer transaction frequency distribution")
     print()
     print(

@@ -46,3 +46,12 @@ def add_customer_metrics(customer_df):
             "AverageTransactionValue": average_transaction_value,
         }
     )
+
+
+def assign_customer_frequency_group(customer_df):
+    customer_df["FrequencyGroup"] = (
+        customer_df["TransactionFrequency"]
+        .apply(lambda x: "Low" if x <= 2 else "High")
+    )
+
+    return customer_df
