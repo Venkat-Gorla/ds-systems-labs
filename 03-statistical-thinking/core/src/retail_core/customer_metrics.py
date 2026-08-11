@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def add_total_price(df):
     df["TotalPrice"] = df["Quantity"] * df["UnitPrice"]
     return df
@@ -36,11 +39,16 @@ def calculate_customer_average_transaction_value(customer_df):
 
 
 def add_customer_metrics(customer_df):
-    customer_df["TransactionFrequency"] = (
-        calculate_customer_transaction_frequency(customer_df)
+    transaction_frequency = calculate_customer_transaction_frequency(
+        customer_df
     )
-    customer_df["AverageTransactionValue"] = (
+    average_transaction_value = (
         calculate_customer_average_transaction_value(customer_df)
     )
 
-    return customer_df
+    return pd.DataFrame(
+        {
+            "TransactionFrequency": transaction_frequency,
+            "AverageTransactionValue": average_transaction_value,
+        }
+    )
