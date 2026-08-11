@@ -55,3 +55,11 @@ def assign_customer_frequency_group(customer_df):
     )
 
     return customer_df
+
+
+def calculate_frequency_group_summary(customer_df):
+    return (
+        customer_df
+        .groupby("FrequencyGroup")["AverageTransactionValue"]
+        .mean()
+    )
