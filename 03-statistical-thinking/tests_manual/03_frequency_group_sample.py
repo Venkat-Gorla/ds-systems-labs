@@ -58,7 +58,7 @@ def main() -> None:
     group_counts = customer_df["FrequencyGroup"].value_counts()
 
     print("\nCustomer frequency groups")
-    print(f"\nLow (1-2): {group_counts.get('Low', 0)}")
+    print(f"Low (1-2): {group_counts.get('Low', 0)}")
     print(f"High (3+): {group_counts.get('High', 0)}")
     print()
 
