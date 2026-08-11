@@ -10,13 +10,12 @@ from retail_core.customer_metrics import (
 
 def main():
     df = pd.read_csv("data/online_retail_sample.csv")
-    print("Loaded Lab 03 sample dataset")
+    print("Loaded sample dataset")
 
     df = get_customer_transactions(df)
 
     customer_transactions = (
-        df[df["CustomerID"].notna()]
-        .groupby("CustomerID")["InvoiceNo"]
+        df.groupby("CustomerID")["InvoiceNo"]
         .nunique()
     )
 
