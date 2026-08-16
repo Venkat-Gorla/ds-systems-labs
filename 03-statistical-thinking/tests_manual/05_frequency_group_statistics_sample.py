@@ -59,9 +59,7 @@ def main() -> None:
     statistics = calculate_frequency_group_statistics(customer_df)
 
     print("\nFrequency group statistics")
-    print(
-        statistics.round(2).to_string()
-    )
+    print(statistics.round(2).to_string())
     print()
 
     validate_frequency_group_statistics(

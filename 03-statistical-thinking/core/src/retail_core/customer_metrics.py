@@ -71,3 +71,11 @@ def calculate_frequency_group_statistics(customer_df):
         .groupby("FrequencyGroup")["AverageTransactionValue"]
         .agg(["count", "mean", "median"])
     )
+
+
+def calculate_frequency_group_standard_deviation(customer_df):
+    return (
+        customer_df
+        .groupby("FrequencyGroup")["AverageTransactionValue"]
+        .std()
+    )
