@@ -63,3 +63,11 @@ def calculate_frequency_group_summary(customer_df):
         .groupby("FrequencyGroup")["AverageTransactionValue"]
         .mean()
     )
+
+
+def calculate_frequency_group_statistics(customer_df):
+    return (
+        customer_df
+        .groupby("FrequencyGroup")["AverageTransactionValue"]
+        .agg(["count", "mean", "median"])
+    )

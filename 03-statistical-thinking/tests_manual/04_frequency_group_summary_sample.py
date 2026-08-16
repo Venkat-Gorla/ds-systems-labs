@@ -39,11 +39,11 @@ def validate_frequency_group_summary(
 
 
 def main() -> None:
-    df = pd.read_csv(DATA_PATH)
-    df = add_total_price(df)
+    raw_df = pd.read_csv(DATA_PATH)
+    raw_df = add_total_price(raw_df)
     print("Loaded and transformed sample dataset")
 
-    customer_df = get_customer_transactions(df)
+    customer_df = get_customer_transactions(raw_df)
     customer_df = add_customer_metrics(customer_df)
     customer_df = assign_customer_frequency_group(customer_df)
 
