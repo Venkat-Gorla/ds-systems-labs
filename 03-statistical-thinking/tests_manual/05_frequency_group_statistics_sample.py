@@ -4,11 +4,8 @@ uv run tests_manual/05_frequency_group_statistics_sample.py
 
 import pandas as pd
 
+from utils import load_customer_sample
 from retail_core.customer_metrics import (
-    add_total_price,
-    get_customer_transactions,
-    add_customer_metrics,
-    assign_customer_frequency_group,
     calculate_frequency_group_statistics,
 )
 
@@ -48,13 +45,8 @@ def validate_frequency_group_statistics(
 
 
 def main() -> None:
-    raw_df = pd.read_csv(DATA_PATH)
-    raw_df = add_total_price(raw_df)
+    customer_df = load_customer_sample(DATA_PATH)
     print("Loaded and transformed sample dataset")
-
-    customer_df = get_customer_transactions(raw_df)
-    customer_df = add_customer_metrics(customer_df)
-    customer_df = assign_customer_frequency_group(customer_df)
 
     statistics = calculate_frequency_group_statistics(customer_df)
 
