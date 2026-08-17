@@ -3,11 +3,7 @@ uv run tests_manual/03_frequency_group_sample.py
 """
 
 import pandas as pd
-
 from utils import load_customer_sample
-from retail_core.customer_metrics import (
-    assign_customer_frequency_group,
-)
 
 
 DATA_PATH = "data/online_retail_sample.csv"
@@ -51,7 +47,6 @@ def main() -> None:
     customer_df = load_customer_sample(DATA_PATH)
     print("Loaded and transformed sample dataset")
 
-    customer_df = assign_customer_frequency_group(customer_df)
     group_counts = customer_df["FrequencyGroup"].value_counts()
 
     print("\nCustomer frequency groups")
