@@ -1,0 +1,22 @@
+> uv run tests_manual/01_customer_metrics_sample.py
+
+Loaded and transformed sample dataset
+
+------------------------------------------------------------
+Validating customer transaction frequency
+
+Customers analyzed: 19
+Minimum transactions per customer: 1
+Maximum transactions per customer: 2
+Customers with multiple transactions: 2
+
+✓ Customer transaction frequency is correct
+✓ Each customer appears only once
+
+------------------------------------------------------------
+Validating customer average transaction value
+
+Average transaction value range: 0.00 - 177.60
+
+✓ Customer average transaction value is correct
+✓ Each customer appears only once
