@@ -41,3 +41,21 @@ def calculate_mean_difference_p_value(
     )
 
     return float(result.pvalue)
+
+
+def calculate_cohens_d(
+    group_a_values: pd.Series,
+    group_b_values: pd.Series,
+) -> float:
+    group_a_mean = group_a_values.mean()
+    group_b_mean = group_b_values.mean()
+
+    pooled_standard_deviation = (
+        (
+            (len(group_a_values) - 1) * group_a_values.var(ddof=1)
+            + (len(group_b_values) - 1) * group_b_values.var(ddof=1)
+        )
+        / (len(group_a_values) + len(group_b_values) - 2)
+    ) ** 0.5
+
+    return (group_a_mean - group_b_mean) / pooled_standard_deviation
