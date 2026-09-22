@@ -7,9 +7,9 @@ import pandas as pd
 SAMPLE_SIZE = 3
 
 
-def inspect_events(df):
+def profile_event_dataset(df):
     """
-    Inspect the events dataset and print basic information.
+    Profile the events dataset and print basic structural information.
     """
     print("Rows:", len(df))
     print("\nColumns:")
@@ -28,7 +28,7 @@ def inspect_events(df):
     print(df["timestamp"].min(), "→", df["timestamp"].max())
 
 
-def inspect_event_fields(df):
+def profile_events_by_type(df):
     print("Missing transaction IDs by event:")
     print(
         df.groupby("event")["transactionid"]
@@ -94,10 +94,10 @@ if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
     print("\n" + "-" * 80)
-    inspect_events(df)
+    profile_event_dataset(df)
 
     print("\n" + "-" * 80)
-    inspect_event_fields(df)
+    profile_events_by_type(df)
 
     print("\n" + "-" * 80)
     inspect_user_event_sequence(df)
