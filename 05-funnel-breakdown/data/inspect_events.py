@@ -40,6 +40,21 @@ def inspect_event_fields(df):
     )
 
 
+def inspect_user_event_sequence(df, sample_size=3):
+    sample_visitors = df["visitorid"].drop_duplicates().sample(
+        n=sample_size,
+        random_state=42,
+    )
+
+    sample = (
+        df[df["visitorid"].isin(sample_visitors)]
+        .sort_values(["visitorid", "timestamp"])
+    )
+
+    print("\nSample user event sequences:")
+    print(sample[["visitorid", "timestamp", "event", "itemid", "transactionid"]])
+
+
 if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
@@ -48,3 +63,6 @@ if __name__ == "__main__":
 
     print("\n" + "-" * 80)
     inspect_event_fields(df)
+
+    print("\n" + "-" * 80)
+    inspect_user_event_sequence(df, sample_size=3)
