@@ -77,6 +77,19 @@ def inspect_user_event_sequence(df, min_events=5):
     )
 
 
+def inspect_event_time_gaps(df):
+    events = df.sort_values(["visitorid", "timestamp"]).copy()
+
+    events["time_gap_seconds"] = (
+        events.groupby("visitorid")["timestamp"]
+        .diff()
+        .div(1000)
+    )
+
+    print("Event time gaps (seconds):")
+    print(events["time_gap_seconds"].describe())
+
+
 if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
@@ -87,4 +100,7 @@ if __name__ == "__main__":
     inspect_event_fields(df)
 
     print("\n" + "-" * 80)
-    inspect_user_event_sequence(df,)
+    inspect_user_event_sequence(df)
+
+    print("\n" + "-" * 80)
+    inspect_event_time_gaps(df)
