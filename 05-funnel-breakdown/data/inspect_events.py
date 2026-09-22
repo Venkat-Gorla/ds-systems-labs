@@ -4,6 +4,8 @@ uv run data/inspect_events.py
 
 import pandas as pd
 
+SAMPLE_SIZE = 3
+
 
 def inspect_events(df):
     """
@@ -40,9 +42,13 @@ def inspect_event_fields(df):
     )
 
 
-def inspect_user_event_sequence(df, sample_size=3):
-    sample_visitors = df["visitorid"].drop_duplicates().sample(
-        n=sample_size,
+def inspect_user_event_sequence(df, min_events=5):
+    event_counts = df.groupby("visitorid").size()
+
+    eligible_visitors = event_counts[event_counts >= min_events].index
+
+    sample_visitors = pd.Series(eligible_visitors).sample(
+        n=SAMPLE_SIZE,
         random_state=42,
     )
 
@@ -51,8 +57,12 @@ def inspect_user_event_sequence(df, sample_size=3):
         .sort_values(["visitorid", "timestamp"])
     )
 
-    print("\nSample user event sequences:")
-    print(sample[["visitorid", "timestamp", "event", "itemid", "transactionid"]])
+    print("Sample user event sequences:")
+    print(
+        sample[
+            ["visitorid", "timestamp", "event", "itemid", "transactionid"]
+        ].to_string(index=False)
+    )
 
 
 if __name__ == "__main__":
@@ -65,4 +75,4 @@ if __name__ == "__main__":
     inspect_event_fields(df)
 
     print("\n" + "-" * 80)
-    inspect_user_event_sequence(df, sample_size=3)
+    inspect_user_event_sequence(df,)
