@@ -55,12 +55,24 @@ def inspect_user_event_sequence(df, min_events=5):
     sample = (
         df[df["visitorid"].isin(sample_visitors)]
         .sort_values(["visitorid", "timestamp"])
+        .copy()
     )
+
+    sample["event_time"] = pd.to_datetime(
+        sample["timestamp"],
+        unit="ms",
+    ).dt.floor("s")
 
     print("Sample user event sequences:")
     print(
         sample[
-            ["visitorid", "timestamp", "event", "itemid", "transactionid"]
+            [
+                "visitorid",
+                "event_time",
+                "event",
+                "itemid",
+                "transactionid",
+            ]
         ].to_string(index=False)
     )
 
