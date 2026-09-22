@@ -90,6 +90,20 @@ def inspect_event_time_gaps(df):
     print(events["time_gap_seconds"].describe())
 
 
+def profile_user_event_combinations(df):
+    """
+    Profile which event type combinations each visitor experienced.
+    """
+    user_event_combinations = (
+        df.groupby("visitorid")["event"]
+        .agg(lambda events: " + ".join(sorted(events.unique())))
+        .value_counts()
+    )
+
+    print("User event combinations:")
+    print(user_event_combinations)
+
+
 if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
@@ -104,3 +118,6 @@ if __name__ == "__main__":
 
     print("\n" + "-" * 80)
     inspect_event_time_gaps(df)
+
+    print("\n" + "-" * 80)
+    profile_user_event_combinations(df)
