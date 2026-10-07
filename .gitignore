@@ -46,3 +46,6 @@ Pipfile.lock
 
 .aws-sam
 samconfig.toml
+
+05-funnel-breakdown/data/events.csv
+

@@ -35,6 +35,30 @@ def assign_user_event_buckets(df):
     return user_buckets
 
 
+def profile_bucket_event_counts(df, user_buckets):
+    """
+    Profile event counts per user within each event-combination bucket.
+    """
+    event_counts = df.groupby("visitorid").size()
+
+    bucket_event_counts = pd.DataFrame(
+        {
+            "bucket": pd.Series(user_buckets),
+            "event_count": event_counts,
+        }
+    )
+
+    summary = (
+        bucket_event_counts
+        .groupby("bucket")["event_count"]
+        .agg(["count", "median", "mean", "min", "max"])
+        .sort_values("median")
+    )
+
+    print("Events per user by bucket:")
+    print(summary)
+
+
 if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
@@ -42,3 +66,6 @@ if __name__ == "__main__":
 
     print("User event buckets:")
     print(pd.Series(user_buckets).value_counts())
+
+    print("\n" + "-" * 80)
+    profile_bucket_event_counts(df, user_buckets)
