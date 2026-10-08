@@ -4,7 +4,7 @@ uv run data/create_sample.py
 
 import pandas as pd
 from funnel_analysis.create_sample import (
-    find_users_with_ordered_funnel,
+    get_ordered_funnel_user_events,
 )
 
 EVENT_COMBINATION_BUCKETS = {
@@ -62,24 +62,27 @@ def profile_bucket_event_counts(df, user_buckets):
     print(summary)
 
 
-def profile_users_with_ordered_funnel(df, user_buckets):
-    target_bucket = "view_addtocart_transaction"
-
-    target_users = [
-        visitorid
-        for visitorid, bucket in user_buckets.items()
-        if bucket == target_bucket
-    ]
-
-    bucket_events = df[df["visitorid"].isin(target_users)]
-
-    users_with_ordered_funnel = find_users_with_ordered_funnel(
-        bucket_events
+def save_ordered_funnel_user_events(df, user_buckets):
+    """
+    Save complete event histories for users with a valid ordered funnel.
+    """
+    ordered_funnel_events = get_ordered_funnel_user_events(
+        df,
+        user_buckets,
     )
 
-    print(f"Bucket: {target_bucket}")
-    print("Users in bucket:", len(target_users))
-    print("Users with ordered funnel:", len(users_with_ordered_funnel))
+    output_path = "data/ordered_funnel_user_events.csv"
+
+    ordered_funnel_events.to_csv(
+        output_path,
+        index=False,
+    )
+
+    print(
+        f"Saved {ordered_funnel_events['visitorid'].nunique()} "
+        f"users and {len(ordered_funnel_events)} events to "
+        f"{output_path}"
+    )
 
 
 if __name__ == "__main__":
@@ -94,4 +97,4 @@ if __name__ == "__main__":
     profile_bucket_event_counts(df, user_buckets)
 
     print("\n" + "-" * 80)
-    profile_users_with_ordered_funnel(df, user_buckets)
+    save_ordered_funnel_user_events(df, user_buckets)
