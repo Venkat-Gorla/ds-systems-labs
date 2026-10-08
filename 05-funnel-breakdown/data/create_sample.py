@@ -3,6 +3,9 @@ uv run data/create_sample.py
 """
 
 import pandas as pd
+from funnel_analysis.create_sample import (
+    find_users_with_ordered_funnel,
+)
 
 EVENT_COMBINATION_BUCKETS = {
     "view_only": {"view"},
@@ -59,6 +62,26 @@ def profile_bucket_event_counts(df, user_buckets):
     print(summary)
 
 
+def profile_users_with_ordered_funnel(df, user_buckets):
+    target_bucket = "view_addtocart_transaction"
+
+    target_users = [
+        visitorid
+        for visitorid, bucket in user_buckets.items()
+        if bucket == target_bucket
+    ]
+
+    bucket_events = df[df["visitorid"].isin(target_users)]
+
+    users_with_ordered_funnel = find_users_with_ordered_funnel(
+        bucket_events
+    )
+
+    print(f"Bucket: {target_bucket}")
+    print("Users in bucket:", len(target_users))
+    print("Users with ordered funnel:", len(users_with_ordered_funnel))
+
+
 if __name__ == "__main__":
     df = pd.read_csv("data/events.csv")
 
@@ -69,3 +92,6 @@ if __name__ == "__main__":
 
     print("\n" + "-" * 80)
     profile_bucket_event_counts(df, user_buckets)
+
+    print("\n" + "-" * 80)
+    profile_users_with_ordered_funnel(df, user_buckets)
