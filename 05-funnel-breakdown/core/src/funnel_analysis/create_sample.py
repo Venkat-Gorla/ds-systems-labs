@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def has_ordered_funnel(time_ordered_user_item_events):
     """
     Check whether time-ordered events for one user-item pair contain
@@ -32,3 +35,23 @@ def get_time_ordered_user_item_events(bucket_events):
         .apply(list)
         .to_dict()
     )
+
+
+def find_users_with_ordered_funnel(
+    bucket_events: pd.DataFrame,
+) -> set[int]:
+    """
+    Find users with at least one same-item, time-ordered
+    view → addtocart → transaction journey.
+    """
+    time_ordered_user_item_events = get_time_ordered_user_item_events(
+        bucket_events
+    )
+
+    users_with_funnel = set()
+
+    for (visitorid, itemid), event_names in time_ordered_user_item_events.items():
+        if has_ordered_funnel(event_names):
+            users_with_funnel.add(visitorid)
+
+    return users_with_funnel

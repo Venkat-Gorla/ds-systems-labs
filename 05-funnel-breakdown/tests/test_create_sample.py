@@ -6,7 +6,8 @@ uv run pytest -q
 import pandas as pd
 from funnel_analysis.create_sample import (
     has_ordered_funnel,
-    get_time_ordered_user_item_events
+    get_time_ordered_user_item_events,
+    find_users_with_ordered_funnel,
 )
 
 
@@ -59,3 +60,38 @@ def test_get_time_ordered_user_item_events():
         ],
         (2, 20): ["view"],
     }
+
+
+def test_find_users_with_ordered_funnel():
+    bucket_events = pd.DataFrame(
+        {
+            "visitorid": [
+                1, 1, 1,
+                1, 1, 1,
+                2, 2, 2,
+                3, 3, 3,
+            ],
+            "itemid": [
+                10, 10, 10,
+                20, 20, 20,
+                30, 30, 30,
+                40, 40, 40,
+            ],
+            "timestamp": [
+                100, 200, 300,
+                100, 200, 300,
+                100, 200, 300,
+                100, 200, 300,
+            ],
+            "event": [
+                "view", "addtocart", "transaction",
+                "view", "addtocart", "transaction",
+                "view", "transaction", "addtocart",
+                "view", "addtocart", "view",
+            ],
+        }
+    )
+
+    result = find_users_with_ordered_funnel(bucket_events)
+
+    assert result == {1}
