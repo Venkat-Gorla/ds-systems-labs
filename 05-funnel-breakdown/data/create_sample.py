@@ -59,50 +59,13 @@ def profile_bucket_event_counts(df, user_buckets):
     print(summary)
 
 
-def has_ordered_funnel(time_ordered_user_item_events):
-    """
-    Check whether time-ordered events for one user-item pair contain
-    view → addtocart → transaction.
-    """
-    required_events = ["view", "addtocart", "transaction"]
-
-    position = 0
-
-    for event in time_ordered_user_item_events:
-        if event == required_events[position]:
-            position += 1
-
-            if position == len(required_events):
-                return True
-
-    return False
-
-
-# if __name__ == "__main__":
-#     df = pd.read_csv("data/events.csv")
-
-#     user_buckets = assign_user_event_buckets(df)
-
-#     print("User event buckets:")
-#     print(pd.Series(user_buckets).value_counts())
-
-#     print("\n" + "-" * 80)
-#     profile_bucket_event_counts(df, user_buckets)
-
 if __name__ == "__main__":
-    test_sequences = [
-        ["view", "view", "addtocart", "transaction"],
-        ["view", "addtocart", "view", "transaction"],
-        ["transaction", "view", "addtocart"],
-        ["view", "transaction", "addtocart"],
-        ["view", "addtocart"],
-    ]
+    df = pd.read_csv("data/events.csv")
 
-    print("Ordered funnel tests:")
+    user_buckets = assign_user_event_buckets(df)
 
-    for sequence in test_sequences:
-        print(
-            sequence,
-            "→",
-            has_ordered_funnel(sequence),
-        )
+    print("User event buckets:")
+    print(pd.Series(user_buckets).value_counts())
+
+    print("\n" + "-" * 80)
+    profile_bucket_event_counts(df, user_buckets)
