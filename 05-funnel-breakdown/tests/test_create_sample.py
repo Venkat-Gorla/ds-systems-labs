@@ -8,6 +8,7 @@ from funnel_analysis.create_sample import (
     has_ordered_funnel,
     get_time_ordered_user_item_events,
     find_users_with_ordered_funnel,
+    get_ordered_funnel_user_events,
 )
 
 
@@ -95,3 +96,37 @@ def test_find_users_with_ordered_funnel():
     result = find_users_with_ordered_funnel(bucket_events)
 
     assert result == {1}
+
+
+def test_get_ordered_funnel_user_events():
+    df = pd.DataFrame(
+        [
+            # User 1: valid funnel
+            {"visitorid": 1, "itemid": 100, "timestamp": 1, "event": "view"},
+            {"visitorid": 1, "itemid": 100, "timestamp": 2, "event": "addtocart"},
+            {"visitorid": 1, "itemid": 100, "timestamp": 3, "event": "transaction"},
+            {"visitorid": 1, "itemid": 200, "timestamp": 4, "event": "view"},
+
+            # User 2: has all event types, but no valid same-item funnel
+            {"visitorid": 2, "itemid": 100, "timestamp": 1, "event": "view"},
+            {"visitorid": 2, "itemid": 100, "timestamp": 2, "event": "addtocart"},
+            {"visitorid": 2, "itemid": 200, "timestamp": 3, "event": "transaction"},
+        ]
+    )
+
+    user_buckets = {
+        1: "view_addtocart_transaction",
+        2: "view_addtocart_transaction",
+    }
+
+    result = get_ordered_funnel_user_events(
+        df,
+        user_buckets,
+    )
+
+    assert set(result["visitorid"]) == {1}
+    assert len(result) == 4
+    assert result["selection_bucket"].eq(
+        "view_addtocart_transaction"
+    ).all()
+    assert result["ordered_funnel"].all()

@@ -55,3 +55,35 @@ def find_users_with_ordered_funnel(
             users_with_funnel.add(visitorid)
 
     return users_with_funnel
+
+
+def get_ordered_funnel_user_events(
+    df: pd.DataFrame,
+    user_buckets: dict[int, str],
+) -> pd.DataFrame:
+    """
+    Return all event history for users with a valid same-item,
+    time-ordered view → addtocart → transaction journey.
+    """
+    target_bucket = "view_addtocart_transaction"
+
+    target_users = {
+        visitorid
+        for visitorid, bucket in user_buckets.items()
+        if bucket == target_bucket
+    }
+
+    bucket_events = df[df["visitorid"].isin(target_users)]
+
+    users_with_ordered_funnel = find_users_with_ordered_funnel(
+        bucket_events
+    )
+
+    ordered_funnel_events = df[
+        df["visitorid"].isin(users_with_ordered_funnel)
+    ].copy()
+
+    ordered_funnel_events["selection_bucket"] = target_bucket
+    ordered_funnel_events["ordered_funnel"] = True
+
+    return ordered_funnel_events
