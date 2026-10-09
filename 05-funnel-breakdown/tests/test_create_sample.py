@@ -9,6 +9,7 @@ from funnel_analysis.create_sample import (
     get_time_ordered_user_item_events,
     find_users_with_ordered_funnel,
     get_ordered_funnel_user_events,
+    count_ordered_funnels_per_user,
 )
 
 
@@ -130,3 +131,31 @@ def test_get_ordered_funnel_user_events():
         "view_addtocart_transaction"
     ).all()
     assert result["ordered_funnel"].all()
+
+
+def test_count_ordered_funnels_per_user():
+    df = pd.DataFrame(
+        [
+            # User 1: two qualifying items
+            {"visitorid": 1, "itemid": 100, "timestamp": 1, "event": "view"},
+            {"visitorid": 1, "itemid": 100, "timestamp": 2, "event": "addtocart"},
+            {"visitorid": 1, "itemid": 100, "timestamp": 3, "event": "transaction"},
+            {"visitorid": 1, "itemid": 200, "timestamp": 4, "event": "view"},
+            {"visitorid": 1, "itemid": 200, "timestamp": 5, "event": "addtocart"},
+            {"visitorid": 1, "itemid": 200, "timestamp": 6, "event": "transaction"},
+
+            # User 2: one qualifying item
+            {"visitorid": 2, "itemid": 300, "timestamp": 1, "event": "view"},
+            {"visitorid": 2, "itemid": 300, "timestamp": 2, "event": "addtocart"},
+            {"visitorid": 2, "itemid": 300, "timestamp": 3, "event": "transaction"},
+
+            # User 3: no qualifying journey; transaction happens first
+            {"visitorid": 3, "itemid": 400, "timestamp": 1, "event": "transaction"},
+            {"visitorid": 3, "itemid": 400, "timestamp": 2, "event": "view"},
+            {"visitorid": 3, "itemid": 400, "timestamp": 3, "event": "addtocart"},
+        ]
+    )
+
+    result = count_ordered_funnels_per_user(df)
+
+    assert result == {1: 2, 2: 1}
