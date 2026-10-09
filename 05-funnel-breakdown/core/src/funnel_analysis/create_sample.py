@@ -100,3 +100,21 @@ def count_ordered_funnels_per_user(
             )
 
     return user_funnel_counts
+
+
+def sample_user_events(
+    df: pd.DataFrame,
+    sample_size: int = 10_000,
+    random_seed: int = 42,
+) -> pd.DataFrame:
+    """
+    Randomly select users and retain all their event records.
+    """
+    user_ids = df["visitorid"].drop_duplicates()
+
+    selected_users = user_ids.sample(
+        n=min(sample_size, len(user_ids)),
+        random_state=random_seed,
+    )
+
+    return df[df["visitorid"].isin(selected_users)].copy()
