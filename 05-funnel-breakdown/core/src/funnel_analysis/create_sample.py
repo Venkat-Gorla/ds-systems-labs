@@ -44,17 +44,9 @@ def find_users_with_ordered_funnel(
     Find users with at least one same-item, time-ordered
     view → addtocart → transaction journey.
     """
-    time_ordered_user_item_events = get_time_ordered_user_item_events(
-        bucket_events
-    )
+    user_funnel_counts = count_ordered_funnels_per_user(bucket_events)
 
-    users_with_funnel = set()
-
-    for (visitorid, itemid), event_names in time_ordered_user_item_events.items():
-        if has_ordered_funnel(event_names):
-            users_with_funnel.add(visitorid)
-
-    return users_with_funnel
+    return set(user_funnel_counts.keys())
 
 
 def get_ordered_funnel_user_events(
