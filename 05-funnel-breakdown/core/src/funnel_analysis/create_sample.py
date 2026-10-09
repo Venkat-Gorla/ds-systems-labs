@@ -87,3 +87,24 @@ def get_ordered_funnel_user_events(
     ordered_funnel_events["ordered_funnel"] = True
 
     return ordered_funnel_events
+
+
+def count_ordered_funnels_per_user(
+    bucket_events: pd.DataFrame,
+) -> dict[int, int]:
+    """
+    Count valid same-item, time-ordered funnel journeys per user.
+    """
+    time_ordered_user_item_events = get_time_ordered_user_item_events(
+        bucket_events
+    )
+
+    user_funnel_counts = {}
+
+    for (visitorid, itemid), event_names in time_ordered_user_item_events.items():
+        if has_ordered_funnel(event_names):
+            user_funnel_counts[visitorid] = (
+                user_funnel_counts.get(visitorid, 0) + 1
+            )
+
+    return user_funnel_counts
