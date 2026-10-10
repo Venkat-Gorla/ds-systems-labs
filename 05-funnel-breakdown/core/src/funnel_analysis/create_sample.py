@@ -1,16 +1,10 @@
 import pandas as pd
 
 
-def has_ordered_funnel(time_ordered_user_item_events):
-    """
-    Check whether time-ordered events for one user-item pair contain
-    view → addtocart → transaction.
-    """
-    required_events = ["view", "addtocart", "transaction"]
-
+def has_ordered_events(ordered_events, required_events):
     position = 0
 
-    for event in time_ordered_user_item_events:
+    for event in ordered_events:
         if event == required_events[position]:
             position += 1
 
@@ -18,6 +12,19 @@ def has_ordered_funnel(time_ordered_user_item_events):
                 return True
 
     return False
+
+
+def has_ordered_funnel(time_ordered_user_item_events):
+    """
+    Check whether time-ordered events for one user-item pair contain
+    view → addtocart → transaction.
+    """
+    required_events = ["view", "addtocart", "transaction"]
+
+    return has_ordered_events(
+        time_ordered_user_item_events,
+        required_events,
+    )
 
 
 def get_time_ordered_user_item_events(bucket_events):
