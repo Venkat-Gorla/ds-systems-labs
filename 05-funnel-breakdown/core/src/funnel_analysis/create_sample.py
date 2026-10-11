@@ -109,6 +109,27 @@ def count_ordered_funnels_per_user(
     return user_funnel_counts
 
 
+def count_users_at_funnel_stage(
+    bucket_events: pd.DataFrame,
+    required_events: list[str],
+) -> int:
+    """
+    Count unique users who complete an ordered event sequence
+    for the same item.
+    """
+    time_ordered_user_item_events = get_time_ordered_user_item_events(
+        bucket_events
+    )
+
+    qualifying_users = set()
+
+    for (visitorid, itemid), event_names in time_ordered_user_item_events.items():
+        if has_ordered_events(event_names, required_events):
+            qualifying_users.add(visitorid)
+
+    return len(qualifying_users)
+
+
 def sample_user_events(
     df: pd.DataFrame,
     sample_size: int = 10_000,
