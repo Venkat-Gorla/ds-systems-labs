@@ -43,7 +43,7 @@ def run_query(query_name: str) -> None:
         print(" | ".join(str(value) for value in row))
 
 
-def run_funnel_analysis() -> None:
+def get_funnel_counts() -> dict[str, int]:
     stage_queries = [
         ("Viewed", "viewed_users"),
         ("Added to cart", "added_to_cart_users"),
@@ -52,13 +52,17 @@ def run_funnel_analysis() -> None:
 
     stage_counts = {}
 
-    for stage_name, query_name in stage_queries:
-        sql = load_query(query_name)
-
-        with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(DATABASE_PATH) as connection:
+        for stage_name, query_name in stage_queries:
+            sql = load_query(query_name)
             users = connection.execute(sql).fetchone()[0]
+            stage_counts[stage_name] = users
 
-        stage_counts[stage_name] = users
+    return stage_counts
+
+
+def run_funnel_analysis() -> None:
+    stage_counts = get_funnel_counts()
 
     print("Funnel results")
 
