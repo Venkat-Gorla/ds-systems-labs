@@ -1,6 +1,8 @@
-"""Run a named funnel analysis query.
+"""
+Run a named funnel analysis query.
 
 uv run scripts/run_funnel_analysis.py viewed_users
+uv run scripts/run_funnel_analysis.py added_to_cart_users
 """
 
 import sqlite3
