@@ -1,5 +1,5 @@
 """
-uv run scripts/check_sample_data.py
+uv run pandas/explore_data.py
 """
 
 from pathlib import Path
@@ -22,13 +22,13 @@ def check_sample_data_exists():
     print(f"File size: {DATA_PATH.stat().st_size:,} bytes")
 
 
-def load_sample_data():
-    return pd.read_csv(DATA_PATH)
+def load_and_transform_data():
+    df = pd.read_csv(DATA_PATH)
+    df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
+    return df
 
 
 def summarize_sample_data(df):
-    df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-
     print("\nSample Data Summary")
     print("-" * 30)
     print(f"{'Rows':<20} {len(df):>10,}")
@@ -39,7 +39,7 @@ def summarize_sample_data(df):
 
 def main():
     check_sample_data_exists()
-    df = load_sample_data()
+    df = load_and_transform_data()
 
     summarize_sample_data(df)
 
