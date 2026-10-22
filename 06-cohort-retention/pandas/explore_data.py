@@ -4,6 +4,8 @@ uv run pandas/explore_data.py
 
 from pathlib import Path
 import pandas as pd
+from analysis import get_user_cohort_month
+from presentation import display_user_cohort_sample
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = (
@@ -42,6 +44,9 @@ def main():
     df = load_and_transform_data()
 
     summarize_sample_data(df)
+
+    cohorts = get_user_cohort_month(df)
+    display_user_cohort_sample(cohorts)
 
 
 if __name__ == "__main__":
