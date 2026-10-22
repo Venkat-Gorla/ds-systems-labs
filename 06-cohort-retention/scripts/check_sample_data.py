@@ -26,10 +26,22 @@ def load_sample_data():
     return pd.read_csv(DATA_PATH)
 
 
+def summarize_sample_data(df):
+    df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
+
+    print("\nSample Data Summary")
+    print("-" * 30)
+    print(f"{'Rows':<20} {len(df):>10,}")
+    print(f"{'Unique users':<20} {df['visitorid'].nunique():>10,}")
+    print(f"{'Start date':<20} {df['timestamp'].min():%Y-%m-%d}")
+    print(f"{'End date':<20} {df['timestamp'].max():%Y-%m-%d}")
+
+
 def main():
     check_sample_data_exists()
     df = load_sample_data()
-    print(f"Rows loaded: {len(df):,}")
+
+    summarize_sample_data(df)
 
 
 if __name__ == "__main__":
