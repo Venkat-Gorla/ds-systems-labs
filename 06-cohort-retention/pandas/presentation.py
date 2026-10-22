@@ -12,3 +12,9 @@ def display_user_cohort_sample(cohorts):
     print("-" * 30)
     print(cohorts.head())
     print(f"Users assigned to cohorts: {len(cohorts):,}")
+
+
+def display_cohort_sizes(cohort_sizes):
+    print("\nCohort Sizes")
+    print("-" * 30)
+    print(cohort_sizes.to_string())
