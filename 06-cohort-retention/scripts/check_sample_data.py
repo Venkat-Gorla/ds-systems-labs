@@ -13,12 +13,16 @@ DATA_PATH = (
 )
 
 
-def main():
+def check_sample_data_exists():
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"Sample CSV not found: {DATA_PATH}")
 
     print(f"CSV found: {DATA_PATH.name}")
     print(f"File size: {DATA_PATH.stat().st_size:,} bytes")
+
+
+def main():
+    check_sample_data_exists()
 
 
 if __name__ == "__main__":
