@@ -10,3 +10,19 @@ def get_user_cohort_month(df: pd.DataFrame) -> pd.Series:
 def get_cohort_sizes(cohorts: pd.Series) -> pd.Series:
     """Return the number of users assigned to each cohort month."""
     return cohorts.value_counts().sort_index()
+
+
+def get_monthly_active_users_by_cohort(
+    df: pd.DataFrame,
+    cohorts: pd.Series,
+) -> pd.DataFrame:
+    """Count distinct active users by cohort month and activity month."""
+    events = df.copy()
+    events["cohort_month"] = events["visitorid"].map(cohorts)
+    events["activity_month"] = events["timestamp"].dt.to_period("M")
+
+    return (
+        events.groupby(["cohort_month", "activity_month"])["visitorid"]
+        .nunique()
+        .unstack(fill_value=0)
+    )

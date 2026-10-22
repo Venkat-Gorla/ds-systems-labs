@@ -18,3 +18,10 @@ def display_cohort_sizes(cohort_sizes):
     print("\nCohort Sizes")
     print("-" * 30)
     print(cohort_sizes.to_string())
+
+
+def display_monthly_active_users(monthly_active_users):
+    """Display monthly active users by cohort and activity month."""
+    print("\nMonthly Active Users by Cohort")
+    print("-" * 30)
+    print(monthly_active_users.to_string())

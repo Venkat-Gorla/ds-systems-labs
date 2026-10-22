@@ -7,11 +7,13 @@ import pandas as pd
 from analysis import (
     get_user_cohort_month,
     get_cohort_sizes,
+    get_monthly_active_users_by_cohort,
 )
 from presentation import (
     summarize_sample_data,
     display_user_cohort_sample,
     display_cohort_sizes,
+    display_monthly_active_users,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +50,9 @@ def main():
 
     cohort_sizes = get_cohort_sizes(cohorts)
     display_cohort_sizes(cohort_sizes)
+
+    monthly_active_users = get_monthly_active_users_by_cohort(df, cohorts)
+    display_monthly_active_users(monthly_active_users)
 
 
 if __name__ == "__main__":
