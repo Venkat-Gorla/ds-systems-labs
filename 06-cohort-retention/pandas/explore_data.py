@@ -5,7 +5,10 @@ uv run pandas/explore_data.py
 from pathlib import Path
 import pandas as pd
 from analysis import get_user_cohort_month
-from presentation import display_user_cohort_sample
+from presentation import (
+    summarize_sample_data,
+    display_user_cohort_sample,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = (
@@ -28,15 +31,6 @@ def load_and_transform_data():
     df = pd.read_csv(DATA_PATH)
     df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
     return df
-
-
-def summarize_sample_data(df):
-    print("\nSample Data Summary")
-    print("-" * 30)
-    print(f"{'Rows':<20} {len(df):>10,}")
-    print(f"{'Unique users':<20} {df['visitorid'].nunique():>10,}")
-    print(f"{'Start date':<20} {df['timestamp'].min():%Y-%m-%d}")
-    print(f"{'End date':<20} {df['timestamp'].max():%Y-%m-%d}")
 
 
 def main():
