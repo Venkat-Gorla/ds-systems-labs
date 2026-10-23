@@ -26,13 +26,19 @@ def get_cohort_sizes(connection: sqlite3.Connection) -> pd.Series:
     """Return the number of users assigned to each cohort month."""
     query = """
         SELECT
-            strftime(
-                '%Y-%m',
-                MIN(timestamp) / 1000.0,
-                'unixepoch'
-            ) AS cohort_month,
-            COUNT(DISTINCT visitorid) AS user_count
-        FROM events
+            cohort_month,
+            COUNT(*) AS user_count
+        FROM (
+            SELECT
+                visitorid,
+                strftime(
+                    '%Y-%m',
+                    MIN(timestamp) / 1000.0,
+                    'unixepoch'
+                ) AS cohort_month
+            FROM events
+            GROUP BY visitorid
+        )
         GROUP BY cohort_month
         ORDER BY cohort_month
     """
