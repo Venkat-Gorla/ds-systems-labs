@@ -41,11 +41,15 @@ build/
 *.env
 secrets.json
 
-# Pipenv
-Pipfile.lock
-
 .aws-sam
 samconfig.toml
 
 05-funnel-breakdown/data/events.csv
 05-funnel-breakdown/data/funnel_analysis.db
+
+# SQLite databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
