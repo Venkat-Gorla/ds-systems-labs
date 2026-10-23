@@ -26,3 +26,11 @@ def get_monthly_active_users_by_cohort(
         .nunique()
         .unstack(fill_value=0)
     )
+
+
+def get_retention_rates(
+    monthly_active_users: pd.DataFrame,
+    cohort_sizes: pd.Series,
+) -> pd.DataFrame:
+    """Calculate monthly retention percentages for each cohort."""
+    return monthly_active_users.div(cohort_sizes, axis=0).mul(100)

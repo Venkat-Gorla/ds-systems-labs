@@ -8,6 +8,7 @@ from analysis import (
     get_user_cohort_month,
     get_cohort_sizes,
     get_monthly_active_users_by_cohort,
+    get_retention_rates,
 )
 from presentation import (
     summarize_sample_data,
@@ -53,6 +54,12 @@ def main():
 
     monthly_active_users = get_monthly_active_users_by_cohort(df, cohorts)
     display_monthly_active_users(monthly_active_users)
+
+    retention_rates = get_retention_rates(monthly_active_users, cohort_sizes)
+
+    print("\nRetention Rates (%):")
+    print("-" * 30)
+    print(retention_rates)
 
 
 if __name__ == "__main__":
