@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def summarize_sample_data(df):
     print("\nSample Data Summary")
     print("-" * 30)
@@ -25,3 +28,10 @@ def display_monthly_active_users(monthly_active_users):
     print("\nMonthly Active Users by Cohort")
     print("-" * 30)
     print(monthly_active_users.to_string())
+
+
+def display_retention_rates(retention_rates: pd.DataFrame) -> None:
+    """Display monthly cohort retention rates to two decimal places."""
+    print("\nRetention Rates (%)")
+    print("-" * 30)
+    print(retention_rates.to_string(float_format=lambda value: f"{value:.2f}"))

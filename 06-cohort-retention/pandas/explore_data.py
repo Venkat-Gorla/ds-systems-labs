@@ -15,6 +15,7 @@ from presentation import (
     display_user_cohort_sample,
     display_cohort_sizes,
     display_monthly_active_users,
+    display_retention_rates,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -56,10 +57,7 @@ def main():
     display_monthly_active_users(monthly_active_users)
 
     retention_rates = get_retention_rates(monthly_active_users, cohort_sizes)
-
-    print("\nRetention Rates (%):")
-    print("-" * 30)
-    print(retention_rates)
+    display_retention_rates(retention_rates)
 
 
 if __name__ == "__main__":
