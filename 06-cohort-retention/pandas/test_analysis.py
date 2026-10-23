@@ -7,6 +7,7 @@ from analysis import (
     get_user_cohort_month,
     get_cohort_sizes,
     get_monthly_active_users_by_cohort,
+    get_retention_rates,
 )
 
 
@@ -94,3 +95,37 @@ def test_get_monthly_active_users_by_cohort():
 
     result = get_monthly_active_users_by_cohort(df, cohorts)
     pd.testing.assert_frame_equal(result, expected)
+
+
+def test_get_retention_rates():
+    monthly_active_users = pd.DataFrame(
+        [
+            [100, 25, 10],
+            [0, 80, 20],
+            [0, 0, 50],
+        ],
+        index=pd.PeriodIndex(
+            ["2025-01", "2025-02", "2025-03"],
+            freq="M",
+            name="cohort_month",
+        ),
+        columns=pd.PeriodIndex(
+            ["2025-01", "2025-02", "2025-03"],
+            freq="M",
+            name="activity_month",
+        ),
+    )
+
+    cohort_sizes = pd.Series(
+        [100, 80, 50],
+        index=monthly_active_users.index,
+    )
+
+    result = get_retention_rates(monthly_active_users, cohort_sizes)
+
+    # Month 0 retention should be 100% for every cohort.
+    assert (result.iloc[range(3), range(3)].to_numpy().diagonal() == 100).all()
+
+    # Verify a later month's retention rate.
+    assert result.loc[pd.Period("2025-01", freq="M"),
+                      pd.Period("2025-02", freq="M")] == 25.0
