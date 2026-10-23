@@ -33,4 +33,11 @@ def get_retention_rates(
     cohort_sizes: pd.Series,
 ) -> pd.DataFrame:
     """Calculate monthly retention percentages for each cohort."""
-    return monthly_active_users.div(cohort_sizes, axis=0).mul(100)
+    retention_rates = monthly_active_users.div(cohort_sizes, axis=0).mul(100)
+
+    for cohort_month in retention_rates.index:
+        retention_rates.loc[
+            cohort_month, retention_rates.columns < cohort_month
+        ] = float("nan")
+
+    return retention_rates

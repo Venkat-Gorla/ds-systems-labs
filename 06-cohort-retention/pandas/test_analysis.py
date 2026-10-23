@@ -129,3 +129,9 @@ def test_get_retention_rates():
     # Verify a later month's retention rate.
     assert result.loc[pd.Period("2025-01", freq="M"),
                       pd.Period("2025-02", freq="M")] == 25.0
+
+    # Months before a cohort starts should be NaN.
+    assert pd.isna(result.loc[pd.Period("2025-02", freq="M"),
+                              pd.Period("2025-01", freq="M")])
+    assert pd.isna(result.loc[pd.Period("2025-03", freq="M"),
+                              pd.Period("2025-01", freq="M")])
