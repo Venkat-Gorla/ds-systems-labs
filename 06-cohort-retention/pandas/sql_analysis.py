@@ -20,3 +20,22 @@ def get_user_cohort_month(
     """
 
     return pd.read_sql_query(query, connection)
+
+
+def get_cohort_sizes(connection: sqlite3.Connection) -> pd.Series:
+    """Return the number of users assigned to each cohort month."""
+    query = """
+        SELECT
+            strftime(
+                '%Y-%m',
+                MIN(timestamp) / 1000.0,
+                'unixepoch'
+            ) AS cohort_month,
+            COUNT(DISTINCT visitorid) AS user_count
+        FROM events
+        GROUP BY cohort_month
+        ORDER BY cohort_month
+    """
+
+    result = pd.read_sql_query(query, connection)
+    return result.set_index("cohort_month")["user_count"]
