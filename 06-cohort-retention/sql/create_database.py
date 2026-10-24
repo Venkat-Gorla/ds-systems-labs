@@ -24,6 +24,10 @@ def create_database() -> None:
 
     events = pd.read_csv(DATA_PATH)
 
+    events["activity_month"] = pd.to_datetime(
+        events["timestamp"], unit="ms"
+    ).dt.strftime("%Y-%m")
+
     with sqlite3.connect(DB_PATH) as connection:
         events.to_sql("events", connection, if_exists="replace", index=False)
 
