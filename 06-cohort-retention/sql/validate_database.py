@@ -9,7 +9,7 @@ import sqlite3
 DB_PATH = Path(__file__).resolve().parent / "cohort_retention.db"
 
 
-def validate_events_columns(events_columns: list[tuple]) -> None:
+def validate_events_columns(events_column_names: list[str]) -> None:
     expected_columns = [
         "timestamp",
         "visitorid",
@@ -18,8 +18,7 @@ def validate_events_columns(events_columns: list[tuple]) -> None:
         "transactionid",
         "activity_month",
     ]
-    actual_columns = [column[1] for column in events_columns]
-    assert actual_columns == expected_columns, "Unexpected events table schema"
+    assert events_column_names == expected_columns, "Unexpected events table schema"
 
 
 def get_user_monthly_activity_info(
@@ -47,14 +46,30 @@ def validate_database() -> None:
         events_columns = connection.execute(
             "PRAGMA table_info(events)"
         ).fetchall()
+        events_column_names = [column[1] for column in events_columns]
+
+        user_activity_row_count, user_activity_columns = (
+            get_user_monthly_activity_info(connection)
+        )
+        user_activity_column_names = [
+            column[1] for column in user_activity_columns
+        ]
 
     print(f"Rows in events table: {events_row_count:,}")
-    print("Columns:", [column[1] for column in events_columns])
+    print("Columns:", events_column_names)
 
+    print(
+        f"\nRows in user_monthly_activity table: "
+        f"{user_activity_row_count:,}"
+    )
+    print(
+        "User monthly activity columns:",
+        user_activity_column_names,
+    )
     assert events_row_count == 18_845, "Unexpected events row count"
-    validate_events_columns(events_columns)
+    validate_events_columns(events_column_names)
 
-    print("✓ Database validation passed.")
+    print("\n✓ Database validation passed.")
 
 
 if __name__ == "__main__":
