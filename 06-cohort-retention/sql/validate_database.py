@@ -12,18 +12,18 @@ DB_PATH = Path(__file__).resolve().parent / "cohort_retention.db"
 def validate_database() -> None:
     """Check the events table row count and schema."""
     with sqlite3.connect(DB_PATH) as connection:
-        row_count = connection.execute(
+        events_row_count = connection.execute(
             "SELECT COUNT(*) FROM events"
         ).fetchone()[0]
 
-        columns = connection.execute(
+        events_columns = connection.execute(
             "PRAGMA table_info(events)"
         ).fetchall()
 
-    print(f"Rows in events table: {row_count:,}")
-    print("Columns:", [column[1] for column in columns])
+    print(f"Rows in events table: {events_row_count:,}")
+    print("Columns:", [column[1] for column in events_columns])
 
-    assert row_count == 18_845, "Unexpected row count"
+    assert events_row_count == 18_845, "Unexpected row count"
 
     expected_columns = [
         "timestamp",
@@ -33,7 +33,7 @@ def validate_database() -> None:
         "transactionid",
         "activity_month",
     ]
-    actual_columns = [column[1] for column in columns]
+    actual_columns = [column[1] for column in events_columns]
     assert actual_columns == expected_columns, "Unexpected table schema"
 
     print("✓ Database validation passed.")
