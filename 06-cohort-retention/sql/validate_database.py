@@ -31,11 +31,12 @@ def validate_database() -> None:
         "event",
         "itemid",
         "transactionid",
+        "activity_month",
     ]
     actual_columns = [column[1] for column in columns]
     assert actual_columns == expected_columns, "Unexpected table schema"
 
-    print("Database validation passed.")
+    print("✓ Database validation passed.")
 
 
 if __name__ == "__main__":
