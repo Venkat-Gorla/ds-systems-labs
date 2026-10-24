@@ -66,11 +66,7 @@ def get_monthly_active_users_by_cohort(
         user_activity AS (
             SELECT DISTINCT
                 visitorid,
-                strftime(
-                    '%Y-%m',
-                    timestamp / 1000.0,
-                    'unixepoch'
-                ) AS activity_month
+                activity_month
             FROM events
         )
         SELECT
