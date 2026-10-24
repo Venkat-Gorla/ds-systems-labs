@@ -5,7 +5,7 @@ uv run sql/create_database.py
 from pathlib import Path
 import pandas as pd
 import sqlite3
-
+from data_preparation import create_user_monthly_activity
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = (
@@ -28,8 +28,14 @@ def create_database() -> None:
         events["timestamp"], unit="ms"
     ).dt.strftime("%Y-%m")
 
+    user_monthly_activity = create_user_monthly_activity(events)
+
     with sqlite3.connect(DB_PATH) as connection:
         events.to_sql("events", connection, if_exists="replace", index=False)
+
+        user_monthly_activity.to_sql(
+            "user_monthly_activity", connection, if_exists="replace", index=False
+        )
 
     print(f"Database created: {DB_PATH.name}")
     print(f"Rows loaded: {len(events):,}")
