@@ -17,6 +17,31 @@ DATA_PATH = (
 DB_PATH = PROJECT_DIR / "sql" / "cohort_retention.db"
 
 
+def create_user_monthly_activity_table(
+    connection: sqlite3.Connection,
+    user_monthly_activity: pd.DataFrame,
+) -> None:
+    connection.execute("""
+        DROP TABLE IF EXISTS user_monthly_activity
+    """)
+
+    connection.execute("""
+        CREATE TABLE user_monthly_activity (
+            visitorid INTEGER NOT NULL,
+            activity_month TEXT NOT NULL,
+            cohort_month TEXT NOT NULL,
+            PRIMARY KEY (visitorid, activity_month)
+        )
+    """)
+
+    user_monthly_activity.to_sql(
+        "user_monthly_activity",
+        connection,
+        if_exists="append",
+        index=False,
+    )
+
+
 def create_database() -> None:
     """Load the sample event data into a SQLite database."""
     if not DATA_PATH.exists():
@@ -32,10 +57,7 @@ def create_database() -> None:
 
     with sqlite3.connect(DB_PATH) as connection:
         events.to_sql("events", connection, if_exists="replace", index=False)
-
-        user_monthly_activity.to_sql(
-            "user_monthly_activity", connection, if_exists="replace", index=False
-        )
+        create_user_monthly_activity_table(connection, user_monthly_activity)
 
     print(f"Database created: {DB_PATH.name}")
     print(f"Rows loaded: {len(events):,}")
