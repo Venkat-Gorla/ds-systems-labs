@@ -10,9 +10,13 @@ from sql_analysis import (
     get_cohort_sizes,
     get_monthly_active_users_by_cohort,
 )
+from analysis import (
+    get_retention_rates,
+)
 from presentation import (
     display_cohort_sizes,
     display_monthly_active_users,
+    display_retention_rates,
 )
 
 
@@ -37,6 +41,9 @@ def main() -> None:
     display_user_cohort_sample(user_cohorts)
     display_cohort_sizes(cohort_sizes)
     display_monthly_active_users(monthly_active_users)
+
+    retention_rates = get_retention_rates(monthly_active_users, cohort_sizes)
+    display_retention_rates(retention_rates)
 
 
 if __name__ == "__main__":
