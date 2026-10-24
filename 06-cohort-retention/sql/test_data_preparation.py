@@ -32,17 +32,17 @@ def test_create_user_monthly_activity():
 
     expected = pd.DataFrame({
         "visitorid": [1, 1, 2, 2],
-        "cohort_month": [
-            "2015-06",
-            "2015-06",
-            "2015-07",
-            "2015-07",
-        ],
         "activity_month": [
             "2015-06",
             "2015-07",
             "2015-07",
             "2015-08",
+        ],
+        "cohort_month": [
+            "2015-06",
+            "2015-06",
+            "2015-07",
+            "2015-07",
         ],
     })
 

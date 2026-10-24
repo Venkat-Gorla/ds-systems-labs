@@ -24,7 +24,7 @@ def create_user_monthly_activity(events: pd.DataFrame) -> pd.DataFrame:
     )
 
     return user_monthly_activity[
-        ["visitorid", "cohort_month", "activity_month"]
+        ["visitorid", "activity_month", "cohort_month"]
     ].sort_values(
         ["visitorid", "activity_month"]
     ).reset_index(drop=True)
