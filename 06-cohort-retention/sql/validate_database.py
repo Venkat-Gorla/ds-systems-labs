@@ -24,8 +24,8 @@ def validate_events_columns(events_column_names: list[str]) -> None:
 
 def get_user_monthly_activity_info(
     connection: sqlite3.Connection,
-) -> tuple[int, list[tuple]]:
-    """Return the row count and schema of the derived table."""
+) -> tuple[int, list[tuple], int]:
+    """Return the row count, schema, and cohort mismatch count."""
     user_activity_row_count = connection.execute(
         "SELECT COUNT(*) FROM user_monthly_activity"
     ).fetchone()[0]
@@ -34,7 +34,24 @@ def get_user_monthly_activity_info(
         "PRAGMA table_info(user_monthly_activity)"
     ).fetchall()
 
-    return user_activity_row_count, user_activity_columns
+    cohort_mismatch_count = connection.execute(
+        """
+        SELECT COUNT(*)
+        FROM (
+            SELECT visitorid
+            FROM user_monthly_activity
+            GROUP BY visitorid
+            HAVING MIN(activity_month) != MIN(cohort_month)
+                OR MIN(cohort_month) != MAX(cohort_month)
+        )
+        """
+    ).fetchone()[0]
+
+    return (
+        user_activity_row_count,
+        user_activity_columns,
+        cohort_mismatch_count,
+    )
 
 
 def validate_user_monthly_activity_columns(
@@ -82,11 +99,15 @@ def validate_database() -> None:
         events_columns = connection.execute(
             "PRAGMA table_info(events)"
         ).fetchall()
+
         events_column_names = [column[1] for column in events_columns]
 
-        user_activity_row_count, user_activity_columns = (
-            get_user_monthly_activity_info(connection)
-        )
+        (
+            user_activity_row_count,
+            user_activity_columns,
+            cohort_mismatch_count,
+        ) = get_user_monthly_activity_info(connection)
+
         user_activity_column_names = [
             column[1] for column in user_activity_columns
         ]
@@ -108,8 +129,14 @@ def validate_database() -> None:
     print()
     validate_events_columns(events_column_names)
 
+    print()
     validate_user_monthly_activity_columns(user_activity_column_names)
     validate_user_monthly_activity_primary_key(user_activity_columns)
+
+    assert cohort_mismatch_count == 0, (
+        f"Found {cohort_mismatch_count} users with inconsistent cohort months"
+    )
+    print("User cohort consistency validation passed.")
 
     print("\n✓ Database validation passed.")
 
