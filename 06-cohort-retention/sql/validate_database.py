@@ -19,6 +19,7 @@ def validate_events_columns(events_column_names: list[str]) -> None:
         "activity_month",
     ]
     assert events_column_names == expected_columns, "Unexpected events table schema"
+    print("Events table columns validation passed.")
 
 
 def get_user_monthly_activity_info(
@@ -48,6 +49,28 @@ def validate_user_monthly_activity_columns(
     assert column_names == expected_columns, (
         "Unexpected user_monthly_activity table schema"
     )
+    print("User monthly activity columns validation passed.")
+
+
+def validate_user_monthly_activity_primary_key(
+    user_activity_columns: list[tuple],
+) -> None:
+    """Validate the composite primary key of the derived table."""
+    primary_key = {
+        column[1]: column[5]
+        for column in user_activity_columns
+        if column[5] > 0
+    }
+
+    expected_primary_key = {
+        "visitorid": 1,
+        "activity_month": 2,
+    }
+
+    assert primary_key == expected_primary_key, (
+        "Unexpected user_monthly_activity primary key"
+    )
+    print("User monthly activity primary key validation passed.")
 
 
 def validate_database() -> None:
@@ -81,9 +104,12 @@ def validate_database() -> None:
     )
 
     assert events_row_count == 18_845, "Unexpected events row count"
+
+    print()
     validate_events_columns(events_column_names)
 
     validate_user_monthly_activity_columns(user_activity_column_names)
+    validate_user_monthly_activity_primary_key(user_activity_columns)
 
     print("\n✓ Database validation passed.")
 
