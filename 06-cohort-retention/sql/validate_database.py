@@ -36,8 +36,21 @@ def get_user_monthly_activity_info(
     return user_activity_row_count, user_activity_columns
 
 
+def validate_user_monthly_activity_columns(
+    column_names: list[str],
+) -> None:
+    """Validate the derived table's column names and order."""
+    expected_columns = [
+        "visitorid",
+        "activity_month",
+        "cohort_month",
+    ]
+    assert column_names == expected_columns, (
+        "Unexpected user_monthly_activity table schema"
+    )
+
+
 def validate_database() -> None:
-    """Check the events table row count and schema."""
     with sqlite3.connect(DB_PATH) as connection:
         events_row_count = connection.execute(
             "SELECT COUNT(*) FROM events"
@@ -66,8 +79,11 @@ def validate_database() -> None:
         "User monthly activity columns:",
         user_activity_column_names,
     )
+
     assert events_row_count == 18_845, "Unexpected events row count"
     validate_events_columns(events_column_names)
+
+    validate_user_monthly_activity_columns(user_activity_column_names)
 
     print("\n✓ Database validation passed.")
 
