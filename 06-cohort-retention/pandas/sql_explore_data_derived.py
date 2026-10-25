@@ -5,7 +5,13 @@ uv run pandas/sql_explore_data_derived.py
 from pathlib import Path
 import pandas as pd
 import sqlite3
-from sql_analysis_derived import get_user_cohort_month
+from sql_analysis_derived import (
+    get_user_cohort_month,
+    get_cohort_sizes,
+)
+from presentation import (
+    display_cohort_sizes,
+)
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -20,11 +26,12 @@ def display_user_cohort_sample(user_cohorts: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    """Explore user cohort assignments using the derived table."""
     with sqlite3.connect(DB_PATH) as connection:
         user_cohorts = get_user_cohort_month(connection)
+        cohort_sizes = get_cohort_sizes(connection)
 
     display_user_cohort_sample(user_cohorts)
+    display_cohort_sizes(cohort_sizes)
 
 
 if __name__ == "__main__":
