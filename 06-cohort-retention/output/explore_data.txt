@@ -1,0 +1,53 @@
+> uv run pandas/explore_data.py
+
+CSV found: funnel_analysis_sample.csv
+File size: 662,616 bytes
+
+Sample Data Summary
+------------------------------
+Rows                     18,845
+Unique users             10,000
+Start date           2015-05-03
+End date             2015-09-18
+
+User Cohort Sample
+------------------------------
+visitorid
+148    2015-06
+313    2015-07
+340    2015-08
+390    2015-08
+519    2015-07
+Name: timestamp, dtype: period[M]
+Users assigned to cohorts: 10,000
+
+Cohort Sizes
+------------------------------
+timestamp
+2015-05    2166
+2015-06    2083
+2015-07    2638
+2015-08    2052
+2015-09    1061
+Freq: M
+
+Monthly Active Users by Cohort
+------------------------------
+activity_month  2015-05  2015-06  2015-07  2015-08  2015-09
+cohort_month
+2015-05            2166      106       60       47       29
+2015-06               0     2083       91       34       22
+2015-07               0        0     2638       89       22
+2015-08               0        0        0     2052       56
+2015-09               0        0        0        0     1061
+
+Retention Rates (%)
+------------------------------
+activity_month  2015-05  2015-06  2015-07  2015-08  2015-09
+cohort_month
+2015-05          100.00     4.89     2.77     2.17     1.34
+2015-06             NaN   100.00     4.37     1.63     1.06
+2015-07             NaN      NaN   100.00     3.37     0.83
+2015-08             NaN      NaN      NaN   100.00     2.73
+2015-09             NaN      NaN      NaN      NaN   100.00
+
