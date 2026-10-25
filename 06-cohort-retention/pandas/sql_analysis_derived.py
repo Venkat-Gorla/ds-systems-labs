@@ -30,3 +30,26 @@ def get_cohort_sizes(connection: sqlite3.Connection) -> pd.Series:
 
     result = pd.read_sql_query(query, connection)
     return result.set_index("cohort_month")["user_count"]
+
+
+def get_monthly_active_users_by_cohort(
+    connection: sqlite3.Connection,
+) -> pd.DataFrame:
+    """Count active users by cohort month and activity month."""
+    query = """
+        SELECT
+            cohort_month,
+            activity_month,
+            COUNT(*) AS active_users
+        FROM user_monthly_activity
+        GROUP BY cohort_month, activity_month
+        ORDER BY cohort_month, activity_month
+    """
+
+    result = pd.read_sql_query(query, connection)
+
+    return result.pivot(
+        index="cohort_month",
+        columns="activity_month",
+        values="active_users",
+    ).fillna(0).astype(int)
