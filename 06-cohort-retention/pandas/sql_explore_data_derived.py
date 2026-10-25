@@ -1,0 +1,31 @@
+"""
+uv run pandas/sql_explore_data_derived.py
+"""
+
+from pathlib import Path
+import pandas as pd
+import sqlite3
+from sql_analysis_derived import get_user_cohort_month
+
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = PROJECT_DIR / "sql" / "cohort_retention.db"
+
+
+def display_user_cohort_sample(user_cohorts: pd.DataFrame) -> None:
+    print("\nUser Cohort Sample (Derived Table)")
+    print("-" * 30)
+    print(user_cohorts.head())
+    print(f"\nUsers assigned to cohorts: {len(user_cohorts):,}")
+
+
+def main() -> None:
+    """Explore user cohort assignments using the derived table."""
+    with sqlite3.connect(DB_PATH) as connection:
+        user_cohorts = get_user_cohort_month(connection)
+
+    display_user_cohort_sample(user_cohorts)
+
+
+if __name__ == "__main__":
+    main()
