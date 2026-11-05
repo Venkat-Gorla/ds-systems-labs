@@ -44,8 +44,7 @@ secrets.json
 .aws-sam
 samconfig.toml
 
-05-funnel-breakdown/data/events.csv
-05-funnel-breakdown/data/funnel_analysis.db
+05-a-funnel-breakdown/data/events.csv
 
 # SQLite databases
 *.db
