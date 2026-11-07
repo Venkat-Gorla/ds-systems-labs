@@ -1,0 +1,26 @@
+11/6
+
+- IAM permissions for Glue job to load customer events from s3 bucket -> iceberg Table:
+glue-load-customer-events-role
+
+- Inline permission:
+Name: glue-source-csv-read
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListSourceBucket",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::ds-systems-funnel-vg"
+    },
+    {
+      "Sid": "ReadSourceObjects",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ds-systems-funnel-vg/*"
+    }
+  ]
+}
+
