@@ -1,3 +1,8 @@
+"""
+- Load customer event data from CSV into an Apache Iceberg table in 
+  Amazon S3 Tables using AWS Glue and PySpark.
+"""
+
 import sys
 from awsglue.utils import getResolvedOptions
 from pyspark import SparkContext
