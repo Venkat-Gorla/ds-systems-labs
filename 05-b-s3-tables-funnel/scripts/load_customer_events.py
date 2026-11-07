@@ -58,7 +58,7 @@ def write_table(events):
     print(f"Overwrote table data in {table_identifier}")
 
 
-def main():
+def setup_spark():
     args = getResolvedOptions(sys.argv, ["JOB_NAME"])
 
     spark_context = SparkContext.getOrCreate()
@@ -76,6 +76,12 @@ def main():
     configure_iceberg_catalog(
         spark, region, table_bucket_arn, CATALOG_NAME
     )
+
+    return spark, job
+
+
+def main():
+    spark, job = setup_spark()
 
     events = read_source(spark)
     write_table(events)
