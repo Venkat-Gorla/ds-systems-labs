@@ -2,7 +2,7 @@
   "Role": "arn:aws:iam::<ACCOUNT_ID>:role/glue-load-customer-events-role",
   "Command": {
     "Name": "glueetl",
-    "ScriptLocation": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/scripts/ds-lab-funnel-load-customer-events.py",
+    "ScriptLocation": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/scripts/load_customer_events.py",
     "PythonVersion": "3"
   },
   "DefaultArguments": {
