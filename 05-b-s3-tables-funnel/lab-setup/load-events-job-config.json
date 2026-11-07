@@ -6,6 +6,7 @@
     "PythonVersion": "3"
   },
   "DefaultArguments": {
+    "--extra-py-files": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/scripts/aws_spark_config.py",
     "--enable-metrics": "",
     "--enable-spark-ui": "true",
     "--spark-event-logs-path": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/sparkHistoryLogs/",
