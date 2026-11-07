@@ -127,3 +127,13 @@ Output:
 aws iam get-role-policy --role-name glue-load-customer-events-role
   --policy-name glue-s3tables-customer-events
 
+- IAM policy simulation (verify S3 Tables bucket permissions):
+aws iam simulate-principal-policy
+  --policy-source-arn arn:aws:iam::<ACCOUNT_ID>:role/glue-load-customer-events-role 
+  --action-names s3tables:GetTableBucket s3tables:ListNamespaces 
+  --resource-arns arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>
+
+Note:
+Simulates whether the Glue execution role is allowed to retrieve
+table bucket information and list namespaces in the S3 Tables bucket.
+
