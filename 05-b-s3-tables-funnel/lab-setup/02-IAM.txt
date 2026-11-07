@@ -63,3 +63,27 @@ Name: glue-s3tables-customer-events
   ]
 }
 
+- Inline permission:
+Name: glue-cloudwatch-logging
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateGlueLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteGlueJobLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:<REGION>:<ACCOUNT_ID>:log-group:/aws-glue/jobs/*:*"
+    }
+  ]
+}
+
