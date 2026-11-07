@@ -1,0 +1,127 @@
+11/5/26
+
+List of lab resources created: console or command line
+- Enable Glue catalog integration
+
+- ordinary s3 bucket name:
+ds-systems-funnel-vg
+
+- s3 tables bucket with Glue integration
+ds-systems-funnel-tables-vg
+
+- table namespace and iceberg table
+`funnel_analysis`.customer_events 
+
+- Glue job name:
+ds-lab-funnel-load-customer-events
+
+- IAM role
+glue-load-customer-events-role
+
+----------------------------------------
+Note: the commands are separated into multi-line for readability.
+On Windows, they should be run as single line commands.
+
+- create the ordinary bucket in Mumbai:
+aws s3api create-bucket --bucket ds-systems-funnel-vg 
+  --region ap-south-1 
+  --create-bucket-configuration LocationConstraint=ap-south-1
+
+- check the region:
+aws s3api get-bucket-location --bucket ds-systems-funnel-vg
+
+- From the directory containing the CSV, run:
+aws s3 cp funnel_analysis_sample.csv 
+  s3://ds-systems-funnel-vg/input/funnel_analysis_sample.csv 
+  --region ap-south-1
+
+- List table buckets
+aws s3tables list-table-buckets --region ap-south-1
+
+- Get details of our table bucket
+aws s3tables get-table-bucket \
+  --table-bucket-arn <TABLE_BUCKET_ARN> \
+  --region ap-south-1
+
+- Verify the Glue integration
+aws glue get-catalog --catalog-id s3tablescatalog --region ap-south-1
+
+- Create a namespace: funnel_analysis
+A namespace is similar to a database/schema grouping in a catalog.
+Our tables will live inside it.
+
+- creating our first Iceberg table
+customer_events
+
+- Athena query for iceberg table creation
+CREATE TABLE `funnel_analysis`.customer_events (
+    timestamp BIGINT,
+    visitorid BIGINT,
+    event STRING,
+    itemid BIGINT,
+    transactionid BIGINT,
+    event_ts TIMESTAMP
+)
+PARTITIONED BY (month(event_ts))
+TBLPROPERTIES ('table_type' = 'iceberg');
+
+----------------------------------------
+- update some job configuration settings through the Command line:
+aws glue update-job --job-name ds-lab-funnel-load-customer-events 
+  --region ap-south-1 
+  --job-update file://job-update.json
+
+- job verification:
+aws glue get-job --job-name ds-lab-funnel-load-customer-events 
+  --region ap-south-1 
+  --query "Job.{Role:Role,Arguments:DefaultArguments,
+           GlueVersion:GlueVersion,WorkerType:WorkerType,
+           NumberOfWorkers:NumberOfWorkers,Timeout:Timeout}" 
+  --output json
+
+- Get the latest job run status
+aws glue get-job-runs --job-name ds-lab-funnel-load-customer-events 
+  --region ap-south-1 --max-results 1 
+  --query "JobRuns[0].{RunId:Id,Status:JobRunState,Started:StartedOn,
+           Completed:CompletedOn,Error:ErrorMessage}" 
+  --output table
+
+----------------------------------------
+Sample queries to check the hydrated table using Athena
+
+- Check the total number of records
+SELECT COUNT(*) AS total_records
+FROM "funnel_analysis"."customer_events";
+// output:
+#	total_records
+1	18845
+
+
+- Check a sample of records
+SELECT *
+FROM "funnel_analysis"."customer_events"
+LIMIT 10;
+
+- Check event distribution
+SELECT
+    event,
+    COUNT(*) AS event_count,
+    COUNT(DISTINCT visitorid) AS unique_visitors
+FROM "funnel_analysis"."customer_events"
+GROUP BY event
+ORDER BY event_count DESC;
+// output:
+#	event	        event_count	  unique_visitors
+1	view            18274           9980
+2	addtocart       467             275
+3	transaction	    104	            83
+
+
+- Check timestamp conversion
+SELECT
+    timestamp,
+    event_ts,
+    from_unixtime(timestamp / 1000.0) AS expected_event_ts
+FROM "funnel_analysis"."customer_events"
+LIMIT 10;
+
