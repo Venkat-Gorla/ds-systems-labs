@@ -105,3 +105,25 @@ Name: glue-script-read
   ]
 }
 
+----------------------------------------
+IAM verification commands:
+
+- IAM role and permissions verification:
+aws iam get-role --role-name glue-load-customer-events-role
+
+- List inline policies attached to the role:
+aws iam list-role-policies --role-name glue-load-customer-events-role
+Output:
+{
+    "PolicyNames": [
+        "glue-cloudwatch-logging",
+        "glue-s3tables-customer-events",
+        "glue-script-read",
+        "glue-source-csv-read"
+    ]
+}
+
+- Inspect the actual S3 Tables policy:
+aws iam get-role-policy --role-name glue-load-customer-events-role
+  --policy-name glue-s3tables-customer-events
+
