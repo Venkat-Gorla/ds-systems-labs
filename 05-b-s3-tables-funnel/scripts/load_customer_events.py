@@ -35,6 +35,7 @@ def get_aws_context():
     return region, table_bucket_arn
 
 
+# Configure Spark to access Amazon S3 Tables through the Iceberg REST catalog.
 def configure_iceberg_catalog(spark, region, table_bucket_arn):
     catalog_prefix = f"spark.sql.catalog.{CATALOG_NAME}"
 
@@ -94,6 +95,7 @@ def main():
     job = Job(glue_context)
     job.init(args["JOB_NAME"], args)
 
+    # Use UTC for consistent timestamp conversion, independent of the runtime environment.
     spark.conf.set("spark.sql.session.timeZone", "UTC")
 
     region, table_bucket_arn = get_aws_context()
