@@ -24,3 +24,42 @@ Name: glue-source-csv-read
   ]
 }
 
+- Inline permission:
+Name: glue-s3tables-customer-events
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DiscoverTableBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetTableBucket",
+        "s3tables:ListNamespaces"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>"
+    },
+    {
+      "Sid": "DiscoverNamespace",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetNamespace",
+        "s3tables:ListTables"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>/namespace/<NAMESPACE_NAME>"
+    },
+    {
+      "Sid": "ReadAndWriteCustomerEvents",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetTable",
+        "s3tables:GetTableData",
+        "s3tables:PutTableData",
+        "s3tables:GetTableMetadataLocation",
+        "s3tables:UpdateTableMetadataLocation"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>/table/<TABLE_ID>"
+    }
+  ]
+}
+
