@@ -69,7 +69,7 @@ TBLPROPERTIES ('table_type' = 'iceberg');
 - update some job configuration settings through the Command line:
 aws glue update-job --job-name ds-lab-funnel-load-customer-events 
   --region ap-south-1 
-  --job-update file://job-update.json
+  --job-update file://load-events-job-config.json
 
 - job verification:
 aws glue get-job --job-name ds-lab-funnel-load-customer-events 
