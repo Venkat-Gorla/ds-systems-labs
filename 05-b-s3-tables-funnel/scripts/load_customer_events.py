@@ -78,10 +78,10 @@ def read_source(spark):
     )
 
 
-def write_table(events, spark):
+def write_table(events):
     table_identifier = f"{CATALOG_NAME}.{NAMESPACE}.{TABLE_NAME}"
-    events.writeTo(table_identifier).append()
-    print(f"Appended source data to {table_identifier}")
+    events.writeTo(table_identifier).overwrite(F.lit(True))
+    print(f"Overwrote table data in {table_identifier}")
 
 
 def main():
@@ -100,7 +100,7 @@ def main():
     configure_iceberg_catalog(spark, region, table_bucket_arn)
 
     events = read_source(spark)
-    write_table(events, spark)
+    write_table(events)
 
     job.commit()
 
