@@ -47,23 +47,23 @@
        │  │  Table: customer_events    │  │
        │  │                            │  │
        │  │  • Parquet data files      │  │
-       │  │  • Metadata and manifests  │  │
-       │  │  • Snapshot-based commits  │  │
+       │  │  • Table metadata          │  │
+       │  │  • Snapshots and commits   │  │
        │  │  • Hidden month partition  │  │
        │  └────────────────────────────┘  │
        └──────────────────────────────────┘
                          ▲
                          │
-                   Iceberg REST Catalog
-                + AWS SigV4 authentication
+              Iceberg REST Catalog
+              AWS SigV4 authentication
                          ▲
                          │
-              ┌─────────────────────────┐
-              │  AWS Glue Data Catalog  │
-              │                         │
-              │  Federated catalog      │
-              │  s3tablescatalog        │
-              └─────────────────────────┘
+       ┌──────────────────────────────────┐
+       │        AWS Glue Data Catalog     │
+       │                                  │
+       │  Federated catalog integration   │
+       │  s3tablescatalog                 │
+       └──────────────────────────────────┘
 ```
 
-> **Iceberg REST Catalog**: The interface Spark uses to discover and interact with the Iceberg table. AWS SigV4 signs requests.
+> **Iceberg REST Catalog**: The catalog interface Spark uses to discover and interact with Iceberg tables in S3 Tables. AWS SigV4 provides request authentication.
