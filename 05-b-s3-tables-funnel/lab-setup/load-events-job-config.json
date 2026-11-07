@@ -1,0 +1,31 @@
+{
+  "Role": "arn:aws:iam::<ACCOUNT_ID>:role/glue-load-customer-events-role",
+  "Command": {
+    "Name": "glueetl",
+    "ScriptLocation": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/scripts/ds-lab-funnel-load-customer-events.py",
+    "PythonVersion": "3"
+  },
+  "DefaultArguments": {
+    "--enable-metrics": "",
+    "--enable-spark-ui": "true",
+    "--spark-event-logs-path": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/sparkHistoryLogs/",
+    "--enable-job-insights": "true",
+    "--enable-observability-metrics": "true",
+    "--conf": "spark.eventLog.rolling.enabled=true",
+    "--enable-glue-datacatalog": "",
+    "--enable-continuous-cloudwatch-log": "true",
+    "--job-bookmark-option": "job-bookmark-disable",
+    "--datalake-formats": "iceberg",
+    "--job-language": "python",
+    "--TempDir": "s3://aws-glue-assets-<ACCOUNT_ID>-<REGION>/temporary/"
+  },
+  "ExecutionProperty": {
+    "MaxConcurrentRuns": 1
+  },
+  "MaxRetries": 0,
+  "Timeout": 10,
+  "WorkerType": "G.1X",
+  "NumberOfWorkers": 2,
+  "GlueVersion": "6.0",
+  "ExecutionClass": "STANDARD"
+}
