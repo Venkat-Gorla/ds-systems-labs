@@ -1,4 +1,9 @@
+import sys
 import boto3
+from awsglue.utils import getResolvedOptions
+from pyspark import SparkContext
+from awsglue.context import GlueContext
+from awsglue.job import Job
 
 
 def get_aws_context(table_bucket):
@@ -38,3 +43,24 @@ def configure_iceberg_catalog(spark, region, table_bucket_arn, catalog_name):
 
     for key, value in settings.items():
         spark.conf.set(key, value)
+
+
+def setup_spark(table_bucket, catalog_name):
+    args = getResolvedOptions(sys.argv, ["JOB_NAME"])
+
+    spark_context = SparkContext.getOrCreate()
+    glue_context = GlueContext(spark_context)
+    spark = glue_context.spark_session
+
+    job = Job(glue_context)
+    job.init(args["JOB_NAME"], args)
+
+    # Use UTC for consistent timestamp conversion, independent of the runtime environment.
+    spark.conf.set("spark.sql.session.timeZone", "UTC")
+
+    region, table_bucket_arn = get_aws_context(table_bucket)
+    configure_iceberg_catalog(
+        spark, region, table_bucket_arn, catalog_name
+    )
+
+    return spark, job
