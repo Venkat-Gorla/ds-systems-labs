@@ -42,10 +42,11 @@ def has_ordered_events(events, required_events):
                 )
             ).alias("ordered_events")
         )
-        .withColumn(
-            "event_names",
-            F.transform("ordered_events", lambda x: x["event"])
-        )
+    )
+
+    event_names = F.transform(
+        F.col("ordered_events"),
+        lambda x: x["event"]
     )
 
     required_event_array = F.array(
@@ -53,7 +54,7 @@ def has_ordered_events(events, required_events):
     )
 
     matched_count = F.aggregate(
-        F.col("event_names"),
+        event_names,
         F.lit(0),
         lambda position, event: F.when(
             (position < len(required_events)) &
