@@ -2,6 +2,8 @@
 
 Validated SQL funnel counts against an independent Python implementation using `data/funnel_analysis_sample.csv`.
 
+**Funnel counts (distinct users)**
+
 | Funnel stage  |   SQL | Python | Result |
 | ------------- | ----: | -----: | ------ |
 | Viewed        | 9,980 |  9,980 | Match  |
