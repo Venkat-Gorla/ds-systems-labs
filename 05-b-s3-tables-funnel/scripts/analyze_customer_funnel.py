@@ -1,14 +1,25 @@
+"""
+
+"""
+
 from pyspark.sql.window import Window
 from pyspark.sql import functions as F
+from aws_spark_config import (
+    setup_spark,
+)
+
+TABLE_BUCKET = "ds-systems-funnel-tables-vg"
+NAMESPACE = "funnel_analysis"
+TABLE_NAME = "customer_events"
+CATALOG_NAME = "s3tables"
+TABLE_IDENTIFIER = f"{CATALOG_NAME}.{NAMESPACE}.{TABLE_NAME}"
 
 
 def read_events(spark):
     """
     Read customer events from the Iceberg table.
     """
-    return spark.table(
-        "s3tables.funnel_analysis.customer_events"
-    )
+    return spark.table(TABLE_IDENTIFIER)
 
 
 def get_time_ordered_user_item_events(events):
