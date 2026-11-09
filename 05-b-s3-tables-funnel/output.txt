@@ -1,0 +1,9 @@
+Funnel analysis Glue job output taken from CW
+----------------------------------------
+Funnel results
+Viewed: 9,980 users
+Added to cart: 221 users
+  Lost: 9,759 users (97.79%)
+Purchased: 69 users
+  Lost: 152 users (68.78%)
+
