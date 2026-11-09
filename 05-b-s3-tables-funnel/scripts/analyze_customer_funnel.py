@@ -28,9 +28,40 @@ def get_time_ordered_user_item_events(events):
     )
 
 
-def has_ordered_events(events, required_events):
+def contains_required_events(ordered_events, required_events):
     """
-    Return visitor-item pairs containing the required ordered event sequence.
+    Check whether an ordered event Spark Column expression contains the required
+    event sequence.
+
+    Returns a Spark Column expression evaluating to True or False
+    for each row, rather than a Python boolean.
+    """
+    event_names = F.transform(
+        ordered_events,
+        lambda x: x["event"]
+    )
+
+    required_events_expr = F.array(
+        *[F.lit(event) for event in required_events]
+    )
+
+    matched_count = F.aggregate(
+        event_names,
+        F.lit(0),
+        lambda position, event: F.when(
+            (position < len(required_events)) &
+            (event == F.element_at(required_events_expr, position + 1)),
+            position + 1
+        ).otherwise(position)
+    )
+
+    return matched_count == len(required_events)
+
+
+def get_qualifying_user_item_pairs(events, required_events):
+    """
+    Returns a Spark DataFrame containing visitorid and itemid for pairs 
+    that satisfy the required event sequence.
     """
     event_sequences = (
         events
