@@ -85,3 +85,21 @@ def get_qualifying_user_item_pairs(events, required_events):
         )
         .select("visitorid", "itemid")
     )
+
+
+def count_users_at_funnel_stage(events, required_events):
+    """
+    Count distinct visitors who satisfy the required event sequence
+    for at least one item.
+    """
+    qualifying_pairs = get_qualifying_user_item_pairs(
+        events,
+        required_events
+    )
+
+    return (
+        qualifying_pairs
+        .select("visitorid")
+        .distinct()
+        .count()
+    )
