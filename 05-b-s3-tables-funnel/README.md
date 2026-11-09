@@ -67,3 +67,33 @@
 ```
 
 > **Iceberg REST Catalog**: The catalog interface Spark uses to discover and interact with Iceberg tables in S3 Tables. AWS SigV4 provides request authentication.
+
+## Funnel Analysis
+
+```
+             Amazon S3 Tables
+                    │
+                    ▼
+          Iceberg: customer_events
+                    │
+                    │ Read through
+                    │ Iceberg REST Catalog
+                    ▼
+               AWS Glue Job
+                    │
+                    ▼
+               Apache Spark
+                    │
+                    ▼
+              Funnel Analysis
+                    │
+          ┌─────────┼──────────┐
+          │         │          │
+          ▼         ▼          ▼
+       Views    Add to Cart  Transactions
+          │         │          │
+          └─────────┼──────────┘
+                    │
+                    ▼
+            Results / Validation
+```
