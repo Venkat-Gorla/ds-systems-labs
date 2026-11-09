@@ -137,3 +137,45 @@ Note:
 Simulates whether the Glue execution role is allowed to retrieve
 table bucket information and list namespaces in the S3 Tables bucket.
 
+11/9
+----------------------------------------
+- IAM permissions for Glue job to do funnel analysis of
+  customer events from an Apache Iceberg table:
+glue-analyze-customer-funnel-role
+
+- Inline permission:
+Name: glue-s3tables-customer-events-read
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DiscoverTableBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetTableBucket",
+        "s3tables:ListNamespaces"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>"
+    },
+    {
+      "Sid": "DiscoverNamespace",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetNamespace",
+        "s3tables:ListTables"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>/namespace/<NAMESPACE_NAME>"
+    },
+    {
+      "Sid": "ReadCustomerEvents",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:GetTable",
+        "s3tables:GetTableData",
+        "s3tables:GetTableMetadataLocation"
+      ],
+      "Resource": "arn:aws:s3tables:<REGION>:<ACCOUNT_ID>:bucket/<TABLE_BUCKET_NAME>/table/<TABLE_ID>"
+    }
+  ]
+}
