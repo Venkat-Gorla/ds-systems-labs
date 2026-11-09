@@ -103,3 +103,24 @@ def count_users_at_funnel_stage(events, required_events):
         .distinct()
         .count()
     )
+
+
+def get_funnel_counts(events):
+    """
+    Calculate distinct visitor counts at each funnel stage.
+    """
+    stages = [
+        ("Viewed", ["view"]),
+        ("Added to cart", ["view", "addtocart"]),
+        ("Purchased", ["view", "addtocart", "transaction"]),
+    ]
+
+    stage_counts = {}
+
+    for stage_name, required_events in stages:
+        stage_counts[stage_name] = count_users_at_funnel_stage(
+            events,
+            required_events
+        )
+
+    return stage_counts
