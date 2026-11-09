@@ -49,7 +49,7 @@ def has_ordered_events(events, required_events):
         lambda x: x["event"]
     )
 
-    required_event_array = F.array(
+    required_events_expr = F.array(
         *[F.lit(event) for event in required_events]
     )
 
@@ -58,7 +58,7 @@ def has_ordered_events(events, required_events):
         F.lit(0),
         lambda position, event: F.when(
             (position < len(required_events)) &
-            (event == F.element_at(required_event_array, position + 1)),
+            (event == F.element_at(required_events_expr, position + 1)),
             position + 1
         ).otherwise(position)
     )
