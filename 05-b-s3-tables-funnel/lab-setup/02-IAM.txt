@@ -139,8 +139,7 @@ table bucket information and list namespaces in the S3 Tables bucket.
 
 11/9
 ----------------------------------------
-- IAM permissions for Glue job to do funnel analysis of
-  customer events from an Apache Iceberg table:
+- IAM permissions for Glue job to do funnel analysis of customer events from an Apache Iceberg table:
 glue-analyze-customer-funnel-role
 
 - Inline permission:
@@ -179,3 +178,28 @@ Name: glue-s3tables-customer-events-read
     }
   ]
 }
+
+- Inline permission:
+Name: glue-cloudwatch-logging
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateGlueLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteGlueJobLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:<REGION>:<ACCOUNT_ID>:log-group:/aws-glue/jobs/*:*"
+    }
+  ]
+}
+
