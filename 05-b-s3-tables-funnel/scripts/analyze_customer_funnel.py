@@ -1,5 +1,5 @@
 """
-
+Analyze customer funnel conversion and drop-off using Apache Spark and Iceberg.
 """
 
 from pyspark.sql.window import Window
@@ -9,9 +9,9 @@ from aws_spark_config import (
 )
 
 TABLE_BUCKET = "ds-systems-funnel-tables-vg"
+CATALOG_NAME = "s3tables"
 NAMESPACE = "funnel_analysis"
 TABLE_NAME = "customer_events"
-CATALOG_NAME = "s3tables"
 TABLE_IDENTIFIER = f"{CATALOG_NAME}.{NAMESPACE}.{TABLE_NAME}"
 
 
@@ -116,7 +116,7 @@ def count_users_at_funnel_stage(events, required_events):
     )
 
 
-def get_funnel_counts(events):
+def get_funnel_counts(ordered_events):
     """
     Calculate distinct visitor counts at each funnel stage.
     """
@@ -130,7 +130,7 @@ def get_funnel_counts(events):
 
     for stage_name, required_events in stages:
         stage_counts[stage_name] = count_users_at_funnel_stage(
-            events,
+            ordered_events,
             required_events
         )
 
@@ -158,3 +158,15 @@ def run_funnel_analysis(stage_counts):
             print(f"  Lost: {users_lost:,} users ({dropoff:.2f}%)")
 
         previous_users = users
+
+
+if __name__ == "__main__":
+    spark, job = setup_spark(TABLE_BUCKET, CATALOG_NAME)
+
+    events = read_events(spark)
+    ordered_events = get_time_ordered_user_item_events(events)
+
+    stage_counts = get_funnel_counts(ordered_events)
+    run_funnel_analysis(stage_counts)
+
+    job.commit()
