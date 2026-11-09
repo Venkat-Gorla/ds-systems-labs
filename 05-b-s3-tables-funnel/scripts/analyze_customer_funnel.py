@@ -124,3 +124,26 @@ def get_funnel_counts(events):
         )
 
     return stage_counts
+
+
+def run_funnel_analysis(stage_counts):
+    """
+    Print funnel stage counts and calculate user drop-off.
+    """
+    print("Funnel results")
+
+    previous_users = None
+
+    for stage_name, users in stage_counts.items():
+        print(f"{stage_name}: {users:,} users")
+
+        if previous_users is not None:
+            users_lost = previous_users - users
+            dropoff = (
+                users_lost / previous_users * 100
+                if previous_users else 0
+            )
+
+            print(f"  Lost: {users_lost:,} users ({dropoff:.2f}%)")
+
+        previous_users = users
