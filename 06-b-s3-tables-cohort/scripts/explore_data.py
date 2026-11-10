@@ -1,4 +1,5 @@
 """
+Analyze cohort retention using Apache Spark and Iceberg.
 """
 
 from pyspark.sql import functions as F
