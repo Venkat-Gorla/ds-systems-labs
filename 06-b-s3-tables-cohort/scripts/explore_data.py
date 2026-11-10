@@ -81,11 +81,21 @@ def display_cohort_sizes(cohort_sizes):
     cohort_sizes.show()
 
 
+def display_monthly_active_users(monthly_active_users):
+    print("\nMonthly Active Users by Cohort")
+    print("-" * 30)
+
+    monthly_active_users.show()
+
+
 def run_cohort_analysis(df):
     cohorts = get_user_cohort_month(df)
 
     cohort_sizes = get_cohort_sizes(cohorts)
     display_cohort_sizes(cohort_sizes)
+
+    monthly_active_users = get_monthly_active_users_by_cohort(df, cohorts)
+    display_monthly_active_users(monthly_active_users)
 
 
 if __name__ == "__main__":
