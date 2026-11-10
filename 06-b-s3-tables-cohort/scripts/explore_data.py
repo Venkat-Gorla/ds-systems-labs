@@ -51,6 +51,28 @@ def add_cohort_columns(df, cohorts):
     )
 
 
+def get_monthly_active_users_by_cohort(
+    df,
+    cohorts,
+):
+    events = add_cohort_columns(df, cohorts)
+
+    cohort_activity = (
+        events.groupBy("cohort_month", "activity_month")
+        .agg(F.countDistinct("visitorid").alias("visitor_count"))
+    )
+
+    cohort_matrix = (
+        cohort_activity
+        .groupBy("cohort_month")
+        .pivot("activity_month")
+        .agg(F.first("visitor_count"))
+        .fillna(0)
+    )
+
+    return cohort_matrix.orderBy("cohort_month")
+
+
 # Display functions for testing
 def display_cohort_sizes(cohort_sizes):
     print("\nCohort Sizes")
