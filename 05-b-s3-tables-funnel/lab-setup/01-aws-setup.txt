@@ -125,3 +125,13 @@ SELECT
 FROM "funnel_analysis"."customer_events"
 LIMIT 10;
 
+11/9 Funnel analysis job
+----------------------------------------
+Glue job name:
+ds-lab-funnel-analysis
+
+- Update job configuration through the AWS CLI:
+aws glue update-job --job-name ds-lab-funnel-analysis 
+  --region ap-south-1 
+  --job-update file://funnel-analysis-job-config.json
+
