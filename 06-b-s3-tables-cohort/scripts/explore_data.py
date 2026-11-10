@@ -41,14 +41,17 @@ def get_cohort_sizes(df):
     )
 
 
+def add_cohort_columns(df, cohorts):
+    return (
+        df.join(cohorts, on="visitorid", how="left")
+          .withColumn(
+              "activity_month",
+              F.date_format("event_ts", "yyyy-MM")
+        )
+    )
+
+
 # Display functions for testing
-def display_user_cohort_sample(cohorts):
-    print("\nUser Cohort Sample")
-    print("-" * 30)
-
-    cohorts.show(5)
-
-
 def display_cohort_sizes(cohort_sizes):
     print("\nCohort Sizes")
     print("-" * 30)
