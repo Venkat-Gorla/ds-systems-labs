@@ -37,6 +37,7 @@ def get_cohort_sizes(df):
     return (
         df.groupBy("cohort_month")
           .agg(F.count("visitorid").alias("visitor_count"))
+          .orderBy("cohort_month")
     )
 
 
@@ -57,7 +58,6 @@ def display_cohort_sizes(cohort_sizes):
 
 def run_cohort_analysis(df):
     cohorts = get_user_cohort_month(df)
-    display_user_cohort_sample(cohorts)
 
     cohort_sizes = get_cohort_sizes(cohorts)
     display_cohort_sizes(cohort_sizes)
