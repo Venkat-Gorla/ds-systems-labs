@@ -203,3 +203,17 @@ Name: glue-cloudwatch-logging
   ]
 }
 
+- Inline permission:
+Name: glue-script-read
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::aws-glue-assets-<ACCOUNT_ID>-<REGION>/scripts/*"
+    }
+  ]
+}
+
