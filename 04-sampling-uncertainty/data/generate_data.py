@@ -5,6 +5,8 @@ uv run data/generate_data.py
 import numpy as np
 
 NUM_TRANSACTIONS = 100_000
+SEED = 42
+rng = np.random.default_rng(SEED)
 
 
 def generate_transaction_ids(count: int) -> np.ndarray:
@@ -21,6 +23,18 @@ def validate_transaction_ids(transaction_ids: np.ndarray) -> None:
 
     print(f"Transactions generated: {len(transaction_ids):,}")
     print("Transaction IDs: sequential and unique")
+
+
+def generate_customer_segments(count: int) -> np.ndarray:
+    """
+    Each transaction has an 80% probability of being Standard
+    and a 20% probability of being Premium.
+    """
+    return rng.choice(
+        ["Standard", "Premium"],
+        size=count,
+        p=[0.8, 0.2]
+    )
 
 
 def generate_population() -> None:
