@@ -5,6 +5,7 @@ uv run data/generate_data.py
 import numpy as np
 
 NUM_TRANSACTIONS = 100_000
+NUM_CUSTOMERS = 20_000
 SEED = 42
 
 
@@ -71,15 +72,31 @@ def inspect_order_values(order_values: np.ndarray) -> None:
     print(f"Maximum order value: {order_values.max():.2f}")
 
 
+def generate_customer_ids(
+    count: int,
+    rng: np.random.Generator
+) -> np.ndarray:
+    """Assign each transaction to a randomly selected customer."""
+    return rng.integers(
+        low=1,
+        high=NUM_CUSTOMERS + 1,
+        size=count
+    )
+
+
 def generate_population() -> None:
     rng = np.random.default_rng(SEED)
 
     transaction_ids = generate_transaction_ids(NUM_TRANSACTIONS)
     customer_segments = generate_customer_segments(NUM_TRANSACTIONS, rng)
     order_values = generate_order_values(customer_segments, rng)
+    customer_ids = generate_customer_ids(NUM_TRANSACTIONS, rng)
 
     validate_transaction_ids(transaction_ids)
     inspect_order_values(order_values)
+
+    print(f"\nCustomer IDs generated: {len(customer_ids):,}")
+    print(f"Unique customers: {len(np.unique(customer_ids)):,}")
 
 
 if __name__ == "__main__":
