@@ -40,13 +40,46 @@ def generate_customer_segments(
     )
 
 
+def generate_order_values(
+    customer_segments: np.ndarray,
+    rng: np.random.Generator
+) -> np.ndarray:
+    """Generate order values based on customer segment."""
+    order_values = np.empty(len(customer_segments))
+
+    standard_mask = customer_segments == "Standard"
+    premium_mask = customer_segments == "Premium"
+
+    order_values[standard_mask] = rng.lognormal(
+        mean=np.log(500),
+        sigma=0.5,
+        size=standard_mask.sum()
+    )
+
+    order_values[premium_mask] = rng.lognormal(
+        mean=np.log(1500),
+        sigma=0.5,
+        size=premium_mask.sum()
+    )
+
+    return order_values
+
+
+def inspect_order_values(order_values: np.ndarray) -> None:
+    print(f"\nOrder values generated: {len(order_values):,}")
+    print(f"Minimum order value: {order_values.min():.2f}")
+    print(f"Maximum order value: {order_values.max():.2f}")
+
+
 def generate_population() -> None:
     rng = np.random.default_rng(SEED)
 
     transaction_ids = generate_transaction_ids(NUM_TRANSACTIONS)
     customer_segments = generate_customer_segments(NUM_TRANSACTIONS, rng)
+    order_values = generate_order_values(customer_segments, rng)
 
     validate_transaction_ids(transaction_ids)
+    inspect_order_values(order_values)
 
 
 if __name__ == "__main__":
