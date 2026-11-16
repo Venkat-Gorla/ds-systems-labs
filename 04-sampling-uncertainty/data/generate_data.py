@@ -6,7 +6,6 @@ import numpy as np
 
 NUM_TRANSACTIONS = 100_000
 SEED = 42
-rng = np.random.default_rng(SEED)
 
 
 def generate_transaction_ids(count: int) -> np.ndarray:
@@ -25,8 +24,12 @@ def validate_transaction_ids(transaction_ids: np.ndarray) -> None:
     print("Transaction IDs: sequential and unique")
 
 
-def generate_customer_segments(count: int) -> np.ndarray:
-    """
+def generate_customer_segments(
+    count: int,
+    rng: np.random.Generator
+) -> np.ndarray:
+    """Assign each transaction a customer segment.
+
     Each transaction has an 80% probability of being Standard
     and a 20% probability of being Premium.
     """
@@ -38,7 +41,11 @@ def generate_customer_segments(count: int) -> np.ndarray:
 
 
 def generate_population() -> None:
+    rng = np.random.default_rng(SEED)
+
     transaction_ids = generate_transaction_ids(NUM_TRANSACTIONS)
+    customer_segments = generate_customer_segments(NUM_TRANSACTIONS, rng)
+
     validate_transaction_ids(transaction_ids)
 
 
