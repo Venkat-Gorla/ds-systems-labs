@@ -18,17 +18,6 @@ def generate_transaction_ids(count: int) -> np.ndarray:
     return np.arange(1, count + 1)
 
 
-def validate_transaction_ids(transaction_ids: np.ndarray) -> None:
-    assert len(transaction_ids) == NUM_TRANSACTIONS
-    assert np.array_equal(
-        transaction_ids,
-        np.arange(1, len(transaction_ids) + 1)
-    )
-
-    print(f"Transactions generated: {len(transaction_ids):,}")
-    print("Transaction IDs: sequential and unique")
-
-
 def generate_customer_segments(
     count: int,
     rng: np.random.Generator
@@ -68,12 +57,6 @@ def generate_order_values(
     )
 
     return order_values
-
-
-def inspect_order_values(order_values: np.ndarray) -> None:
-    print(f"\nOrder values generated: {len(order_values):,}")
-    print(f"Minimum order value: {order_values.min():.2f}")
-    print(f"Maximum order value: {order_values.max():.2f}")
 
 
 def generate_customer_ids(
@@ -123,6 +106,21 @@ def generate_population() -> pd.DataFrame:
 def validate_population(population: pd.DataFrame) -> None:
     assert len(population) == NUM_TRANSACTIONS
     assert population.notna().all().all()
+
+    transaction_ids = population["transaction_id"].to_numpy()
+
+    assert np.array_equal(
+        transaction_ids,
+        np.arange(1, len(population) + 1)
+    )
+
+    print("Population validation: passed")
+    print("Null checks: passed")
+    print("Transaction IDs sequential and unique: passed")
+
+    print(f"\nTransactions generated: {len(population):,}")
+    print(f"Minimum order value: {population['order_value'].min():.2f}")
+    print(f"Maximum order value: {population['order_value'].max():.2f}")
 
 
 if __name__ == "__main__":
