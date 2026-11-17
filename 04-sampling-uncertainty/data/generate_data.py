@@ -6,6 +6,9 @@ import numpy as np
 
 NUM_TRANSACTIONS = 100_000
 NUM_CUSTOMERS = 20_000
+START_DATE = np.datetime64("2025-01-01")
+NUM_DAYS = 365
+
 SEED = 42
 
 
@@ -84,6 +87,20 @@ def generate_customer_ids(
     )
 
 
+def generate_transaction_dates(
+    count: int,
+    rng: np.random.Generator
+) -> np.ndarray:
+    """Assign each transaction a random date within the year."""
+    day_offsets = rng.integers(
+        low=0,
+        high=NUM_DAYS,
+        size=count
+    )
+
+    return START_DATE + day_offsets.astype("timedelta64[D]")
+
+
 def generate_population() -> None:
     rng = np.random.default_rng(SEED)
 
@@ -91,12 +108,17 @@ def generate_population() -> None:
     customer_segments = generate_customer_segments(NUM_TRANSACTIONS, rng)
     order_values = generate_order_values(customer_segments, rng)
     customer_ids = generate_customer_ids(NUM_TRANSACTIONS, rng)
+    transaction_dates = generate_transaction_dates(NUM_TRANSACTIONS, rng)
 
     validate_transaction_ids(transaction_ids)
     inspect_order_values(order_values)
 
     print(f"\nCustomer IDs generated: {len(customer_ids):,}")
     print(f"Unique customers: {len(np.unique(customer_ids)):,}")
+
+    print(f"\nTransaction dates generated: {len(transaction_dates):,}")
+    print(
+        f"Date range: {transaction_dates.min()} to {transaction_dates.max()}")
 
 
 if __name__ == "__main__":
