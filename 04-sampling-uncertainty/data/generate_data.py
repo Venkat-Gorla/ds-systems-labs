@@ -2,8 +2,12 @@
 uv run data/generate_data.py
 """
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
+
+DATA_DIR = Path(__file__).parent
+OUTPUT_FILE = DATA_DIR / "retail_transactions.csv"
 
 NUM_TRANSACTIONS = 100_000
 NUM_CUSTOMERS = 20_000
@@ -130,6 +134,12 @@ def validate_population(population: pd.DataFrame) -> None:
     )
 
 
+def save_data(data: pd.DataFrame) -> None:
+    data.to_csv(OUTPUT_FILE, index=False)
+    print(f"\nData saved: {OUTPUT_FILE}")
+
+
 if __name__ == "__main__":
     population = generate_population()
     validate_population(population)
+    save_data(population)
