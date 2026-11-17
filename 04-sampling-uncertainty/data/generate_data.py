@@ -122,6 +122,13 @@ def validate_population(population: pd.DataFrame) -> None:
     print(f"Minimum order value: {population['order_value'].min():.2f}")
     print(f"Maximum order value: {population['order_value'].max():.2f}")
 
+    print(f"Unique customers: {population['customer_id'].nunique():,}")
+
+    print(
+        f"Date range: {population['transaction_date'].min()} "
+        f"to {population['transaction_date'].max()}"
+    )
+
 
 if __name__ == "__main__":
     population = generate_population()
