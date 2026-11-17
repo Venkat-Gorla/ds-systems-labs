@@ -36,6 +36,20 @@ def calculate_sample_stats(sample: pd.DataFrame) -> dict:
     }
 
 
+def calculate_estimation_error(
+    population_mean: float,
+    sample_mean: float
+) -> dict:
+    """Calculate the difference between sample and population means."""
+    error = sample_mean - population_mean
+
+    return {
+        "error": error,
+        "absolute_error": abs(error),
+        "relative_error_pct": abs(error) / population_mean * 100
+    }
+
+
 def main() -> None:
     population = load_data()
     population_stats = calculate_population_stats(population)
@@ -44,9 +58,9 @@ def main() -> None:
     sample = draw_sample(population, 100, rng)
     sample_stats = calculate_sample_stats(sample)
 
-    print(f"Population mean: {population_stats['mean']:.2f}")
-    print(f"Sample size:     {sample_stats['count']:,}")
-    print(f"Sample mean:     {sample_stats['mean']:.2f}")
+    print(f"Population mean order value: {population_stats['mean']:.2f}")
+    print(f"Sample size:                 {sample_stats['count']:,}")
+    print(f"Sample mean order value:     {sample_stats['mean']:.2f}")
 
 
 if __name__ == "__main__":
