@@ -6,6 +6,9 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 from sampling_core.sampling import draw_sample
+from reporting import (
+    print_sampling_comparison,
+)
 
 DATA_FILE = Path(__file__).parent / "data" / "retail_transactions.csv"
 
@@ -58,19 +61,12 @@ def main() -> None:
     sample = draw_sample(population, 100, rng)
     sample_stats = calculate_sample_stats(sample)
 
-    print(f"Population mean order value: {population_stats['mean']:.2f}")
-    print(f"Sample size:                 {sample_stats['count']:,}")
-    print(f"Sample mean order value:     {sample_stats['mean']:.2f}")
-
     error_stats = calculate_estimation_error(
         population_stats["mean"],
         sample_stats["mean"]
     )
 
-    print(f"Estimation error:           {error_stats['error']:.2f}")
-    print(f"Absolute estimation error:  {error_stats['absolute_error']:.2f}")
-    print(
-        f"Relative estimation error:  {error_stats['relative_error_pct']:.2f}%")
+    print_sampling_comparison(population_stats, sample_stats, error_stats)
 
 
 if __name__ == "__main__":
