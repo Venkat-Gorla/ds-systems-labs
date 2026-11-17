@@ -4,6 +4,8 @@ uv run 01_population_and_sampling.py
 
 from pathlib import Path
 import pandas as pd
+import numpy as np
+from sampling_core.sampling import draw_sample
 
 DATA_FILE = Path(__file__).parent / "data" / "retail_transactions.csv"
 
@@ -23,13 +25,28 @@ def calculate_population_stats(population: pd.DataFrame) -> dict:
     }
 
 
+def calculate_sample_stats(sample: pd.DataFrame) -> dict:
+    """Calculate statistics for a sample."""
+    order_values = sample["order_value"]
+
+    return {
+        "count": len(sample),
+        "mean": order_values.mean(),
+        "std": order_values.std()
+    }
+
+
 def main() -> None:
     population = load_data()
-    stats = calculate_population_stats(population)
+    population_stats = calculate_population_stats(population)
 
-    print(f"Population size: {stats['count']:,}")
-    print(f"Population mean: {stats['mean']:.2f}")
-    print(f"Population std:  {stats['std']:.2f}")
+    rng = np.random.default_rng(42)
+    sample = draw_sample(population, 100, rng)
+    sample_stats = calculate_sample_stats(sample)
+
+    print(f"Population mean: {population_stats['mean']:.2f}")
+    print(f"Sample size:     {sample_stats['count']:,}")
+    print(f"Sample mean:     {sample_stats['mean']:.2f}")
 
 
 if __name__ == "__main__":
