@@ -3,6 +3,7 @@ uv run data/generate_data.py
 """
 
 import numpy as np
+import pandas as pd
 
 NUM_TRANSACTIONS = 100_000
 NUM_CUSTOMERS = 20_000
@@ -101,7 +102,7 @@ def generate_transaction_dates(
     return START_DATE + day_offsets.astype("timedelta64[D]")
 
 
-def generate_population() -> None:
+def generate_population() -> pd.DataFrame:
     rng = np.random.default_rng(SEED)
 
     transaction_ids = generate_transaction_ids(NUM_TRANSACTIONS)
@@ -110,16 +111,14 @@ def generate_population() -> None:
     customer_ids = generate_customer_ids(NUM_TRANSACTIONS, rng)
     transaction_dates = generate_transaction_dates(NUM_TRANSACTIONS, rng)
 
-    validate_transaction_ids(transaction_ids)
-    inspect_order_values(order_values)
-
-    print(f"\nCustomer IDs generated: {len(customer_ids):,}")
-    print(f"Unique customers: {len(np.unique(customer_ids)):,}")
-
-    print(f"\nTransaction dates generated: {len(transaction_dates):,}")
-    print(
-        f"Date range: {transaction_dates.min()} to {transaction_dates.max()}")
+    return pd.DataFrame({
+        "transaction_id": transaction_ids,
+        "customer_id": customer_ids,
+        "customer_segment": customer_segments,
+        "order_value": order_values,
+        "transaction_date": transaction_dates
+    })
 
 
 if __name__ == "__main__":
-    generate_population()
+    population = generate_population()
