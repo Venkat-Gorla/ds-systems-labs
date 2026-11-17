@@ -62,6 +62,16 @@ def main() -> None:
     print(f"Sample size:                 {sample_stats['count']:,}")
     print(f"Sample mean order value:     {sample_stats['mean']:.2f}")
 
+    error_stats = calculate_estimation_error(
+        population_stats["mean"],
+        sample_stats["mean"]
+    )
+
+    print(f"Estimation error:           {error_stats['error']:.2f}")
+    print(f"Absolute estimation error:  {error_stats['absolute_error']:.2f}")
+    print(
+        f"Relative estimation error:  {error_stats['relative_error_pct']:.2f}%")
+
 
 if __name__ == "__main__":
     main()
