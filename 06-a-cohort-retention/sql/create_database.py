@@ -10,7 +10,7 @@ from data_preparation import create_user_monthly_activity
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = (
     PROJECT_DIR.parent
-    / "05-funnel-breakdown"
+    / "05-a-funnel-breakdown"
     / "data"
     / "funnel_analysis_sample.csv"
 )

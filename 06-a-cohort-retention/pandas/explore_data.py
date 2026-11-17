@@ -21,7 +21,7 @@ from presentation import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = (
     REPO_ROOT
-    / "05-funnel-breakdown"
+    / "05-a-funnel-breakdown"
     / "data"
     / "funnel_analysis_sample.csv"
 )
