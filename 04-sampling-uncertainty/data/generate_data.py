@@ -120,5 +120,11 @@ def generate_population() -> pd.DataFrame:
     })
 
 
+def validate_population(population: pd.DataFrame) -> None:
+    assert len(population) == NUM_TRANSACTIONS
+    assert population.notna().all().all()
+
+
 if __name__ == "__main__":
     population = generate_population()
+    validate_population(population)
