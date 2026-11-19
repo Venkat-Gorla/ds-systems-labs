@@ -24,7 +24,11 @@ def calculate_population_stats(population: pd.DataFrame) -> dict:
     return {
         "count": len(population),
         "mean": order_values.mean(),
-        "std": order_values.std(ddof=0)
+        "std": order_values.std(ddof=0),
+        "segment_proportions": (
+            population["customer_segment"].value_counts(
+                normalize=True).to_dict()
+        ),
     }
 
 
@@ -35,7 +39,11 @@ def calculate_sample_stats(sample: pd.DataFrame) -> dict:
     return {
         "count": len(sample),
         "mean": order_values.mean(),
-        "std": order_values.std()
+        "std": order_values.std(),
+        "segment_proportions": (
+            sample["customer_segment"].value_counts(
+                normalize=True).to_dict()
+        ),
     }
 
 

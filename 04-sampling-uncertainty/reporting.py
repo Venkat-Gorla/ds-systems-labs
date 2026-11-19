@@ -12,6 +12,13 @@ def print_sampling_comparison(
     print(f"\nPopulation std order value:  {population_stats['std']:.2f}")
     print(f"Sample std order value:      {sample_stats['std']:.2f}")
 
+    print("\nCustomer segment composition:")
+    for segment, proportion in population_stats["segment_proportions"].items():
+        print(f"Population {segment}: {proportion:.2%}")
+
+    for segment, proportion in sample_stats["segment_proportions"].items():
+        print(f"Sample {segment}:     {proportion:.2%}")
+
     print(f"\nEstimation error:           {error_stats['error']:.2f}")
     print(f"Absolute estimation error:  {error_stats['absolute_error']:.2f}")
     print(
