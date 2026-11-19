@@ -17,3 +17,8 @@ members = [
 
 [tool.uv.sources]
 sampling-core = { workspace = true, editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
