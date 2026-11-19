@@ -21,3 +21,19 @@ def draw_sample(
     )
 
     return population.iloc[indices].copy()
+
+
+def generate_sample_means(
+    population: pd.DataFrame,
+    sample_size: int,
+    repetitions: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Generate sample means from repeated random sampling."""
+    sample_means = []
+
+    for _ in range(repetitions):
+        sample = draw_sample(population, sample_size, rng)
+        sample_means.append(sample["order_value"].mean())
+
+    return np.array(sample_means)
