@@ -21,6 +21,18 @@ def get_biased_sample(population, sample_size, rng) -> pd.DataFrame:
     return draw_sample(standard_population, sample_size, rng)
 
 
+def calculate_sample_metrics(
+    population_mean: float,
+    sample: pd.DataFrame,
+) -> dict[str, float]:
+    sample_mean = sample["order_value"].mean()
+
+    return {
+        "sample_mean": sample_mean,
+        "estimation_error": sample_mean - population_mean,
+    }
+
+
 def print_sample_compositions(
     samples: list[tuple[str, pd.DataFrame]],
 ) -> None:
@@ -34,18 +46,6 @@ def print_sample_compositions(
             .round(2)
             .to_string()
         )
-
-
-def calculate_sample_metrics(
-    population_mean: float,
-    sample: pd.DataFrame,
-) -> dict[str, float]:
-    sample_mean = sample["order_value"].mean()
-
-    return {
-        "sample_mean": sample_mean,
-        "estimation_error": sample_mean - population_mean,
-    }
 
 
 def main():
