@@ -13,6 +13,21 @@ def load_data():
     return pd.read_csv("data/retail_transactions.csv")
 
 
+def print_sample_compositions(
+    samples: list[tuple[str, pd.DataFrame]],
+) -> None:
+    for name, sample in samples:
+        print(f"\n{name}")
+        print(f"Sample size: {len(sample)}")
+        print(
+            sample["customer_segment"]
+            .value_counts(normalize=True)
+            .mul(100)
+            .round(2)
+            .to_string()
+        )
+
+
 def main():
     population = load_data()
     rng = np.random.default_rng(42)
@@ -28,20 +43,10 @@ def main():
     biased_sample = draw_sample(standard_population, sample_size, rng)
 
     print(f"Population size: {len(population)}")
-
-    for name, sample in [
+    print_sample_compositions([
         ("Random sample", random_sample),
         ("Biased sample", biased_sample),
-    ]:
-        print(f"\n{name}")
-        print(f"Sample size: {len(sample)}")
-        print(
-            sample["customer_segment"]
-            .value_counts(normalize=True)
-            .mul(100)
-            .round(2)
-            .to_string()
-        )
+    ])
 
 
 if __name__ == "__main__":
