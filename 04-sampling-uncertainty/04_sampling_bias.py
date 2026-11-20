@@ -13,6 +13,14 @@ def load_data():
     return pd.read_csv("data/retail_transactions.csv")
 
 
+def get_biased_sample(population, sample_size, rng) -> pd.DataFrame:
+    standard_population = population[
+        population["customer_segment"] == "Standard"
+    ]
+
+    return draw_sample(standard_population, sample_size, rng)
+
+
 def print_sample_compositions(
     samples: list[tuple[str, pd.DataFrame]],
 ) -> None:
@@ -28,19 +36,35 @@ def print_sample_compositions(
         )
 
 
+def calculate_sample_metrics(
+    population_mean: float,
+    sample: pd.DataFrame,
+) -> dict[str, float]:
+    sample_mean = sample["order_value"].mean()
+
+    return {
+        "sample_mean": sample_mean,
+        "estimation_error": sample_mean - population_mean,
+    }
+
+
 def main():
     population = load_data()
-    rng = np.random.default_rng(42)
+    population_mean = population["order_value"].mean()
 
     sample_size = 5_000
+    rng = np.random.default_rng(42)
 
     random_sample = draw_sample(population, sample_size, rng)
+    biased_sample = get_biased_sample(population, sample_size, rng)
 
-    standard_population = population[
-        population["customer_segment"] == "Standard"
-    ]
+    random_metrics = calculate_sample_metrics(
+        population_mean, random_sample
+    )
 
-    biased_sample = draw_sample(standard_population, sample_size, rng)
+    biased_metrics = calculate_sample_metrics(
+        population_mean, biased_sample
+    )
 
     print(f"Population size: {len(population)}")
     print_sample_compositions([
