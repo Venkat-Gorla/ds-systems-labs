@@ -34,6 +34,7 @@ def print_sampling_variation_results(
     stats,
     estimation_error,
 ):
+    """Print summary statistics from the repeated sampling experiment."""
     print(f"Sample means generated: {sample_count}")
 
     print(f"\nPopulation mean order value: {population_mean:.2f}")
@@ -45,6 +46,7 @@ def print_sampling_variation_results(
 
 
 def plot_sampling_distribution(sample_means, population_mean, output_path):
+    """Plot the distribution of sample means and mark the population mean."""
     fig, ax = plt.subplots(figsize=(9, 5))
 
     ax.hist(sample_means, bins=30, edgecolor="black")
