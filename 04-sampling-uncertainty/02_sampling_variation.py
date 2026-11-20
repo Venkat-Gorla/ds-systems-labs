@@ -2,9 +2,14 @@
 uv run 02_sampling_variation.py
 """
 
+from pathlib import Path
 import pandas as pd
 import numpy as np
 from sampling_core.sampling import generate_sample_means
+from reporting import (
+    print_sampling_variation_results,
+    plot_sampling_distribution,
+)
 
 
 def load_data():
@@ -43,14 +48,22 @@ def main():
         population_mean, stats["mean"]
     )
 
-    print(f"Sample means generated: {len(sample_means)}")
+    print_sampling_variation_results(
+        len(sample_means),
+        population_mean,
+        stats,
+        estimation_error,
+    )
 
-    print(f"\nPopulation mean order value: {population_mean:.2f}")
-    print(f"Mean of sample means:        {stats['mean']:.2f}")
-    print(f"Empirical standard error:    {stats['std']:.2f}")
-    print(f"Minimum sample mean:         {stats['min']:.2f}")
-    print(f"Maximum sample mean:         {stats['max']:.2f}")
-    print(f"Mean estimation error:       {estimation_error:.2f}")
+    output_path = Path("plots/02_sampling_variation.png")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    plot_sampling_distribution(
+        sample_means,
+        population_mean,
+        output_path,
+    )
+    print(f"\nHistogram saved: {output_path}")
 
 
 if __name__ == "__main__":
