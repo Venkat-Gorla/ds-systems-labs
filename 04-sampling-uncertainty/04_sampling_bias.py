@@ -48,6 +48,24 @@ def print_sample_compositions(
         )
 
 
+def print_sample_metrics(
+    random_metrics: dict[str, float],
+    biased_metrics: dict[str, float],
+) -> None:
+    print("\nEstimation results")
+    print(f"{'Metric':<30} {'Random sample':>16} {'Biased sample':>16}")
+    print(
+        f"{'Sample mean':<30} "
+        f"{random_metrics['sample_mean']:>16.2f} "
+        f"{biased_metrics['sample_mean']:>16.2f}"
+    )
+    print(
+        f"{'Estimation error':<30} "
+        f"{random_metrics['estimation_error']:>16.2f} "
+        f"{biased_metrics['estimation_error']:>16.2f}"
+    )
+
+
 def main():
     population = load_data()
     population_mean = population["order_value"].mean()
@@ -67,10 +85,13 @@ def main():
     )
 
     print(f"Population size: {len(population)}")
+    print(f"Population mean order value: {population_mean:.2f}")
     print_sample_compositions([
         ("Random sample", random_sample),
         ("Biased sample", biased_sample),
     ])
+
+    print_sample_metrics(random_metrics, biased_metrics)
 
 
 if __name__ == "__main__":
