@@ -27,6 +27,22 @@ def calculate_estimation_metrics(
     }
 
 
+def print_estimation_metrics(
+    sample_size: int,
+    sample_count: int,
+    metrics: dict[str, float],
+) -> None:
+    print(f"\nSample size: {sample_size}")
+    print(f"Sample means generated: {sample_count}")
+    print(f"Mean of sample means: {metrics['mean_of_sample_means']:.2f}")
+    print(
+        f"Empirical standard error: {metrics['empirical_standard_error']:.2f}")
+    print(
+        f"Mean absolute estimation error: {metrics['mean_absolute_error']:.2f}")
+    print(
+        f"Maximum absolute estimation error: {metrics['maximum_absolute_error']:.2f}")
+
+
 def main():
     population = load_data()
     population_mean = population["order_value"].mean()
@@ -51,15 +67,7 @@ def main():
             sample_means,
         )
 
-        print(f"\nSample size: {sample_size}")
-        print(f"Sample means generated: {len(sample_means)}")
-        print(f"Mean of sample means: {metrics['mean_of_sample_means']:.2f}")
-        print(
-            f"Empirical standard error: {metrics['empirical_standard_error']:.2f}")
-        print(
-            f"Mean absolute estimation error: {metrics['mean_absolute_error']:.2f}")
-        print(
-            f"Maximum absolute estimation error: {metrics['maximum_absolute_error']:.2f}")
+        print_estimation_metrics(sample_size, len(sample_means), metrics)
 
 
 if __name__ == "__main__":
