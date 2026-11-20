@@ -1,0 +1,48 @@
+"""
+Compare random and biased sampling.
+
+uv run 04_sampling_bias.py
+"""
+
+import pandas as pd
+import numpy as np
+from sampling_core.sampling import draw_sample
+
+
+def load_data():
+    return pd.read_csv("data/retail_transactions.csv")
+
+
+def main():
+    population = load_data()
+    rng = np.random.default_rng(42)
+
+    sample_size = 5_000
+
+    random_sample = draw_sample(population, sample_size, rng)
+
+    standard_population = population[
+        population["customer_segment"] == "Standard"
+    ]
+
+    biased_sample = draw_sample(standard_population, sample_size, rng)
+
+    print(f"Population size: {len(population)}")
+
+    for name, sample in [
+        ("Random sample", random_sample),
+        ("Biased sample", biased_sample),
+    ]:
+        print(f"\n{name}")
+        print(f"Sample size: {len(sample)}")
+        print(
+            sample["customer_segment"]
+            .value_counts(normalize=True)
+            .mul(100)
+            .round(2)
+            .to_string()
+        )
+
+
+if __name__ == "__main__":
+    main()
