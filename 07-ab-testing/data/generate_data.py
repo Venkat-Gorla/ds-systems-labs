@@ -1,5 +1,5 @@
 """
-
+uv run data/generate_data.py
 """
 
 import numpy as np
@@ -37,3 +37,44 @@ def generate_order_values(
     conversions = random_values < conversion_rates
 
     return np.where(conversions, average_order_value, 0.0)
+
+
+def print_order_statistics(order_values, experiment_groups) -> None:
+    control_orders = order_values[experiment_groups == "control"]
+    variant_orders = order_values[experiment_groups == "variant"]
+
+    control_conversions = np.sum(control_orders > 0)
+    variant_conversions = np.sum(variant_orders > 0)
+
+    print(f"\nControl attempts: {len(control_orders)}")
+    print(f"Control conversions: {control_conversions}")
+    print(
+        f"Control conversion rate: {control_conversions / len(control_orders):.2%}")
+
+    print(f"\nVariant attempts: {len(variant_orders)}")
+    print(f"Variant conversions: {variant_conversions}")
+    print(
+        f"Variant conversion rate: {variant_conversions / len(variant_orders):.2%}")
+
+
+if __name__ == "__main__":
+    sample_size = 20_000
+    control_conversion_rate = 0.05
+    variant_conversion_rate = 0.06
+    average_order_value = 1000
+
+    rng = np.random.default_rng(42)
+
+    customer_ids = generate_customer_ids(sample_size)
+    experiment_groups = generate_experiment_groups(sample_size, rng)
+
+    order_values = generate_order_values(
+        experiment_groups,
+        control_conversion_rate,
+        variant_conversion_rate,
+        average_order_value,
+        rng,
+    )
+
+    print(f"Total customers: {len(customer_ids)}")
+    print_order_statistics(order_values, experiment_groups)
