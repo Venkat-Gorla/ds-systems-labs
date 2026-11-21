@@ -18,3 +18,22 @@ def generate_experiment_groups(sample_size: int, rng) -> np.ndarray:
     rng.shuffle(groups)
 
     return groups
+
+
+def generate_order_values(
+    experiment_groups: np.ndarray,
+    control_conversion_rate: float,
+    variant_conversion_rate: float,
+    average_order_value: float,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    conversion_rates = np.where(
+        experiment_groups == "control",
+        control_conversion_rate,
+        variant_conversion_rate,
+    )
+
+    random_values = rng.random(len(experiment_groups))
+    conversions = random_values < conversion_rates
+
+    return np.where(conversions, average_order_value, 0.0)
