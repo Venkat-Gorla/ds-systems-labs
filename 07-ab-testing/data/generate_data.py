@@ -4,6 +4,11 @@ uv run data/generate_data.py
 
 import numpy as np
 
+SAMPLE_SIZE = 20_000
+CONTROL_CONVERSION_RATE = 0.05
+VARIANT_CONVERSION_RATE = 0.06
+AVERAGE_ORDER_VALUE = 1000
+
 
 def generate_customer_ids(sample_size: int) -> np.ndarray:
     return np.array([
@@ -58,21 +63,16 @@ def print_order_statistics(order_values, experiment_groups) -> None:
 
 
 if __name__ == "__main__":
-    sample_size = 20_000
-    control_conversion_rate = 0.05
-    variant_conversion_rate = 0.06
-    average_order_value = 1000
-
     rng = np.random.default_rng(42)
 
-    customer_ids = generate_customer_ids(sample_size)
-    experiment_groups = generate_experiment_groups(sample_size, rng)
+    customer_ids = generate_customer_ids(SAMPLE_SIZE)
+    experiment_groups = generate_experiment_groups(SAMPLE_SIZE, rng)
 
     order_values = generate_order_values(
         experiment_groups,
-        control_conversion_rate,
-        variant_conversion_rate,
-        average_order_value,
+        CONTROL_CONVERSION_RATE,
+        VARIANT_CONVERSION_RATE,
+        AVERAGE_ORDER_VALUE,
         rng,
     )
 
