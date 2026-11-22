@@ -90,6 +90,29 @@ def print_order_statistics(order_values, experiment_groups) -> None:
         f"Variant conversion rate: {variant_conversions / len(variant_orders):.2%}")
 
 
+def validate_experiment_data(experiment_data: pd.DataFrame) -> None:
+    assert len(experiment_data) == SAMPLE_SIZE
+    assert experiment_data.notna().all().all()
+
+    customer_ids = experiment_data["customer_id"].to_numpy()
+
+    expected_ids = np.array([
+        f"C{i:05d}" for i in range(1, SAMPLE_SIZE + 1)
+    ])
+
+    assert np.array_equal(customer_ids, expected_ids)
+
+    print("Experiment data validation: passed")
+    print("Null checks: passed")
+    print("Customer IDs sequential and unique: passed")
+
+    print(f"\nTotal customers: {len(experiment_data)}")
+    print_order_statistics(
+        experiment_data["order_value"].to_numpy(),
+        experiment_data["experiment_group"].to_numpy(),
+    )
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
 
@@ -101,8 +124,4 @@ if __name__ == "__main__":
         rng,
     )
 
-    print(f"Total customers: {len(experiment_data)}")
-    print_order_statistics(
-        experiment_data["order_value"].to_numpy(),
-        experiment_data["experiment_group"].to_numpy(),
-    )
+    validate_experiment_data(experiment_data)
