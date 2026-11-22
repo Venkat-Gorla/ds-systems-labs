@@ -31,7 +31,7 @@ def calculate_group_metrics(experiment_data: pd.DataFrame) -> pd.DataFrame:
 
 
 def display_group_metrics(group_metrics: pd.DataFrame) -> None:
-    print("\nExperiment group metrics:")
+    print("Experiment group metrics:")
     print(
         group_metrics.to_string(
             formatters={
@@ -44,11 +44,6 @@ def display_group_metrics(group_metrics: pd.DataFrame) -> None:
 
 if __name__ == "__main__":
     experiment_data = load_experiment_data()
-
-    print("Experiment data preview:")
-    print(experiment_data.head())
-
-    print(f"\nDataset dimensions: {experiment_data.shape}")
 
     group_metrics = calculate_group_metrics(experiment_data)
     display_group_metrics(group_metrics)
