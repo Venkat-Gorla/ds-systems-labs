@@ -57,7 +57,7 @@ def generate_experiment_data(
     variant_conversion_rate,
     average_order_value,
     rng,
-):
+) -> pd.DataFrame:
     customer_ids = generate_customer_ids(sample_size)
     experiment_groups = generate_experiment_groups(sample_size, rng)
 
