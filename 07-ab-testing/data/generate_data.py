@@ -79,6 +79,16 @@ def generate_experiment_data(
 def validate_order_statistics(
     order_values, experiment_groups
 ) -> None:
+    assert np.isin(
+        order_values,
+        [0, AVERAGE_ORDER_VALUE]
+    ).all()
+
+    assert np.isin(
+        experiment_groups,
+        ["control", "variant"]
+    ).all()
+
     control_orders = order_values[experiment_groups == "control"]
     variant_orders = order_values[experiment_groups == "variant"]
 
