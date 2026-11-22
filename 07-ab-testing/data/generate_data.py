@@ -2,8 +2,12 @@
 uv run data/generate_data.py
 """
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
+
+DATA_DIR = Path(__file__).parent
+OUTPUT_FILE = DATA_DIR / "checkout_experiment.csv"
 
 SAMPLE_SIZE = 20_000
 CONTROL_CONVERSION_RATE = 0.05
@@ -124,6 +128,11 @@ def validate_experiment_data(experiment_data: pd.DataFrame) -> None:
     )
 
 
+def save_data(experiment_data: pd.DataFrame) -> None:
+    experiment_data.to_csv(OUTPUT_FILE, index=False)
+    print(f"\nData saved: {OUTPUT_FILE}")
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
 
@@ -136,3 +145,4 @@ if __name__ == "__main__":
     )
 
     validate_experiment_data(experiment_data)
+    save_data(experiment_data)
