@@ -72,12 +72,23 @@ def generate_experiment_data(
     })
 
 
-def print_order_statistics(order_values, experiment_groups) -> None:
+def validate_order_statistics(
+    order_values, experiment_groups
+) -> None:
     control_orders = order_values[experiment_groups == "control"]
     variant_orders = order_values[experiment_groups == "variant"]
 
+    assert len(control_orders) == SAMPLE_SIZE // 2
+    assert len(variant_orders) == SAMPLE_SIZE // 2
+
     control_conversions = np.sum(control_orders > 0)
     variant_conversions = np.sum(variant_orders > 0)
+
+    assert np.sum(control_orders) == control_conversions * AVERAGE_ORDER_VALUE
+    assert np.sum(variant_orders) == variant_conversions * AVERAGE_ORDER_VALUE
+
+    print("\nControl and variant group sizes: passed ✓")
+    print("Control and variant total order values: passed ✓")
 
     print(f"\nControl attempts: {len(control_orders)}")
     print(f"Control conversions: {control_conversions}")
@@ -102,12 +113,12 @@ def validate_experiment_data(experiment_data: pd.DataFrame) -> None:
 
     assert np.array_equal(customer_ids, expected_ids)
 
-    print("Experiment data validation: passed")
-    print("Null checks: passed")
-    print("Customer IDs sequential and unique: passed")
+    print("Experiment data validation: passed ✓")
+    print("Null checks: passed ✓")
+    print("Customer IDs sequential and unique: passed ✓")
 
     print(f"\nTotal customers: {len(experiment_data)}")
-    print_order_statistics(
+    validate_order_statistics(
         experiment_data["order_value"].to_numpy(),
         experiment_data["experiment_group"].to_numpy(),
     )
