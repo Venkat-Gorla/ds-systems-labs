@@ -3,11 +3,14 @@ uv run data/generate_data.py
 """
 
 import numpy as np
+import pandas as pd
 
 SAMPLE_SIZE = 20_000
 CONTROL_CONVERSION_RATE = 0.05
 VARIANT_CONVERSION_RATE = 0.06
 AVERAGE_ORDER_VALUE = 1000
+
+SEED = 42
 
 
 def generate_customer_ids(sample_size: int) -> np.ndarray:
@@ -44,6 +47,31 @@ def generate_order_values(
     return np.where(conversions, average_order_value, 0.0)
 
 
+def generate_experiment_data(
+    sample_size,
+    control_conversion_rate,
+    variant_conversion_rate,
+    average_order_value,
+    rng,
+):
+    customer_ids = generate_customer_ids(sample_size)
+    experiment_groups = generate_experiment_groups(sample_size, rng)
+
+    order_values = generate_order_values(
+        experiment_groups,
+        control_conversion_rate,
+        variant_conversion_rate,
+        average_order_value,
+        rng,
+    )
+
+    return pd.DataFrame({
+        "customer_id": customer_ids,
+        "experiment_group": experiment_groups,
+        "order_value": order_values,
+    })
+
+
 def print_order_statistics(order_values, experiment_groups) -> None:
     control_orders = order_values[experiment_groups == "control"]
     variant_orders = order_values[experiment_groups == "variant"]
@@ -63,18 +91,18 @@ def print_order_statistics(order_values, experiment_groups) -> None:
 
 
 if __name__ == "__main__":
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(SEED)
 
-    customer_ids = generate_customer_ids(SAMPLE_SIZE)
-    experiment_groups = generate_experiment_groups(SAMPLE_SIZE, rng)
-
-    order_values = generate_order_values(
-        experiment_groups,
+    experiment_data = generate_experiment_data(
+        SAMPLE_SIZE,
         CONTROL_CONVERSION_RATE,
         VARIANT_CONVERSION_RATE,
         AVERAGE_ORDER_VALUE,
         rng,
     )
 
-    print(f"Total customers: {len(customer_ids)}")
-    print_order_statistics(order_values, experiment_groups)
+    print(f"Total customers: {len(experiment_data)}")
+    print_order_statistics(
+        experiment_data["order_value"].to_numpy(),
+        experiment_data["experiment_group"].to_numpy(),
+    )
